@@ -1,0 +1,1834 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:rng="http://relaxng.org/ns/structure/1.0">
+	<teiHeader>
+		<fileDesc>
+			<titleStmt>
+				<title>ODD for ediarum.ANTIQUITY</title>
+				<title type="version">Version 1</title>
+				<author from="2018-08" to="2025-12">
+					<persName xml:id="AvH">
+						<surname>Stockhausen</surname>
+						<nameLink>von</nameLink>
+						<forename>Annette </forename>
+						<idno type="orcid">https://orcid.org/0000-0001-5382-6322</idno>
+						<affiliation>Head of »Die alexandrinische und antiochenische Bibelexegese in der Spätantike« at BBAW</affiliation>
+						<email>annette.von_stockhausen@bbaw.de</email>
+					</persName>
+					<roleName ref="https://credit.niso.org/contributor-roles/conceptualization/">Design of a data model for the annotation of Critical Editions for the Patristic Text Archive (PTA). Conceptualization of ediarum.ANTIQUITY</roleName>
+					<roleName ref="https://credit.niso.org/contributor-roles/methodology/">Design and further development of the ODD for PTA, on which ediarum.ANTIQUITY was based on.</roleName>
+				</author>
+				<author from="2026-01">
+					<persName xml:id="MG">
+						<surname>Gödel</surname>
+						<forename>Martina</forename>
+						<idno type="orcid">https://orcid.org/0009-0002-4707-0404</idno>
+						<affiliation>BBAW/TELOTA</affiliation>
+						<email>mgoedel@bbaw.de</email>
+					</persName>
+					<roleName ref="https://credit.niso.org/contributor-roles/methodology/">Further development of the ODD for ediarum.ANTIQUITY</roleName>
+				</author>
+				<respStmt>
+					<orgName>
+						<orgName role="institution" ref="https://www.bbaw.de/" xml:id="bbaw">Berlin-Brandenburgische Akademie der Wissenschaften (BBAW)</orgName>
+						<orgName role="department" ref="https://www.bbaw.de/bbaw-digital/telota" xml:id="telota">TELOTA - The Electronic Life Of The Academy</orgName>
+					</orgName>
+					<resp ref="https://credit.niso.org/contributor-roles/resources/"><ref target="https://www.ediarum.org/">Ediarum</ref></resp>
+				</respStmt>
+				<respStmt>
+					<persName>
+						<surname>Agiotis</surname>
+						<forename>Nikolaos</forename>
+						<idno type="orcid"/>
+						<affiliation>»Commentaria in Aristotelem Graeca et Byzantina (CAGB digital)« at BBAW</affiliation>
+					</persName>
+					<resp ref="https://credit.niso.org/contributor-roles/conceptualization/">Co-design of a data model for the annotation of Critical Editions for the Patristic Text Archive (PTA). Conceptualization of ediarum.ANTIQUITY</resp>
+					<resp ref="https://credit.niso.org/contributor-roles/methodology/">Collaboration on data modeling for ediarum.ANTIQUITY.</resp>
+				</respStmt>
+				<respStmt>
+					<persName>
+						<surname>Müller</surname>
+						<forename>Martin</forename>
+						<idno type="orcid"/>
+						<affiliation>»Commentaria in Aristotelem Graeca et Byzantina (CAGB digital)« at BBAW</affiliation>
+					</persName>
+					<resp ref="https://credit.niso.org/contributor-roles/methodology/">Collaboration on data modeling for ediarum.ANTIQUITY.</resp>
+				</respStmt>
+				<respStmt>
+					<persName>
+						<surname>Arndt</surname>
+						<forename>Nadine</forename>
+						<idno type="orcid">https://orcid.org/0000-0002-2257-7236</idno>
+						<affiliation>BBAW/TELOTA</affiliation>
+					</persName>
+					<resp ref="https://credit.niso.org/contributor-roles/conceptualization/">Conceptualization of ediarum.ANTIQUITY</resp>
+					<resp ref="https://credit.niso.org/contributor-roles/methodology/">Collaboration on data modeling for ediarum.ANTIQUITY.</resp>
+				</respStmt>
+				<respStmt>
+					<persName>
+						<surname>Fechner</surname>
+						<forename>Martin</forename>
+						<idno type="orcid">https://orcid.org/0000-0001-9233-0653</idno>
+						<affiliation>BBAW/TELOTA</affiliation>
+					</persName>
+					<resp ref="https://credit.niso.org/contributor-roles/conceptualization/">Conceptualization of ediarum.ANTIQUITY</resp>
+					<resp ref="https://credit.niso.org/contributor-roles/methodology/">Collaboration on data modeling for ediarum.ANTIQUITY.</resp>
+				</respStmt>
+			</titleStmt>
+			<publicationStmt>
+				<publisher>Berlin-Brandenburgische Akademie der Wissenschaften</publisher>
+				<date>2026</date>
+				<availability>
+					<licence target="https://creativecommons.org/licenses/by-sa/4.0/"><p>This work is marked with CC BY-SA 4.0</p></licence>
+				</availability>
+			</publicationStmt>
+			<sourceDesc>
+				<p>This ODD document is based on the results and specifications of the TEI Consortium.</p>
+				<p>For more information on the creation and use of this file, see the <ref target="#ediarum.antiquity">project description</ref>.</p>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<projectDesc xml:id="ediarum.antiquity">
+				<p><ref target="https://www.ediarum.org/docs/ediarum.ANTIQUITY.data-model/index.html">ediarum.ANTIQUITY</ref> is a digital working environment tailored to the requirements of editing texts from antiquity, late antiquity, and the Byzantine period that have been preserved in manuscripts. It enables the simple and convenient creation of transcriptions of individual manuscripts and edited texts with a variant apparatus in TEI-XML.</p>
+				<p>The data model for ediarum.ANTIQUITY is defined in this document, narrowing down the comprehensive and often redundant regulations of the TEI. It was created on basis of a data model developed by <ref target="#AvH">Annette von Stockhausen</ref> for the <ref target="https://pta.bbaw.de/">Patristic Text Archive (PTA)</ref>. The PTA data model has been generalized and now serves as a reference for various projects.</p>
+				<p>By use of the <ref target="https://teic.github.io/PDF/howtoChain.pdf">ODD chaining method</ref> project ODDs can be chained from this, extending the base ODD to account for the specific characteristics of individual projects, such as PTA.</p>
+				<p>Detailed editorial guidelines for ediarum.ANTIQUITY, that illustrate the definitions provided here, can be found <ref target="https://www.ediarum.org/docs/ediarum.ANTIQUITY.data-model/index.html">online</ref>.</p>
+				<p>ediarum.ANTIQUITY is linked to and uses components from <ref target="https://www.ediarum.org/">ediarum</ref>, an open-source software project of the <ref target="#telota">TELOTA</ref> initiative of the <ref target="#bbaw">Berlin-Brandenburg Academy of Sciences and Humanities</ref>.</p>
+			</projectDesc>
+		</encodingDesc>
+		<revisionDesc>
+			<change who="#MG" when="2026-12-08">Consolidation and technical revision of the ediarum.ANTIQUITY data model in preparation for its first public release.</change>
+			<change who="#MG" when="2026-02">Shape for ediarum.ANTIQUITY needs</change>
+			<change who="#MG" when="2026-05-13">add constraints for bibl and biblStruct for correct nesting of bibliography [specification #AvS]</change>
+			<change who="#MG" when="2026-03-10">add rules for references from CLLG corpus (additional to PTA and Perseus library) [specification #AvS]</change>
+			<change who="#AvS" when="2026-01">Provision of PTA ODD as a base</change>
+		</revisionDesc>
+	</teiHeader>
+	<text>
+		<body>
+			<div xml:id="elemente">
+				<schemaSpec ident="ediarum.ANTIQUITY" docLang="en" prefix="tei_" start="TEI" xml:lang="en">
+					<!-- MODULES AND ELEMENTS IN USE-->
+					<moduleRef key="tei"/>
+					<moduleRef key="header" include="authority availability cRefPattern catDesc category change classDecl correction creation distributor edition editionStmt editorialDecl encodingDesc extent fileDesc funder handNote hyphenation idno interpretation keywords language langUsage licence normalization principal profileDesc publicationStmt punctuation refsDecl revisionDesc schemaRef scriptNote seriesStmt sourceDesc sponsor taxonomy teiHeader textClass titleStmt"/>
+					<moduleRef key="core" include="abbr add analytic author bibl biblScope biblStruct cb choice cit date del editor emph expan foreign gap gb head hi imprint item l label lb lg list listBibl milestone monogr name note num p pb ptr pubPlace publisher quote ref resp respStmt rs said series sic sp speaker term title unclear unit"/>
+					<moduleRef key="textstructure" include="TEI body div text"/>
+					<moduleRef key="gaiji" include="g"/>
+					<moduleRef key="msdescription" include="altIdentifier handDesc history layout layoutDesc locus locusGrp msDesc msIdentifier objectDesc origDate origin provenance physDesc repository scriptDesc stamp supportDesc"/>
+					<moduleRef key="namesdates" include="forename listPerson orgName persName person placeName roleName settlement surname"/>
+					<moduleRef key="transcr" include="damage ex handNotes handShift retrace subst supplied surplus"/>
+					<moduleRef key="textcrit" include="app lacunaEnd lacunaStart lem listApp listWit rdg rdgGrp variantEncoding witEnd witDetail witStart witness"/>
+					<moduleRef key="figures" include="cell row table"/>
+					<moduleRef key="linking" include="ab seg"/>
+					<moduleRef key="analysis" include="pc s w"/>
+					<!-- CROSS-ELEMENT ATTRIBUTE CLASSES -->
+					<classSpec type="atts" ident="att.breaking" mode="change">
+						<attList>
+							<attDef ident="break" mode="change">
+								<valList type="closed" mode="replace">
+									<valItem ident="no"/>
+								</valList>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>lb break="no"</tag></p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">καὶ <lb/>τοῦ υἱοῦ καὶ τοῦ ἁ<lb break="no"/>γίου</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>cb break="no"</tag></p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... ἐλαία κατά<cb break="no"/>καρπος· οὐδε γάρ ἐστι καλὸν τὸ <lb/> ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>pb break="no"</tag></p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... ἐπιγνῶ καὶ τὴν ἀρχαίαν εὐερ<pb n="66v" facs="https://gallica.bnf.fr/iiif/ark:/12148/btv1b10721893n/f70/391,424,4097,5423/full/0/native.jpg" break="no"/>γεσίαν· καὶ ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>gb break="no"</tag></p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... ἔλεγεν ἀριθμὸν, ἀ<gb break="no" n="10"/><pb n="313r" break="no" facs="https://amshistorica.unibo.it/archivio/000293/000630.jpg"/>ναγκαίως προσθεῖναι δεῖ. τὰ ἀπὸ ...</egXML>
+						</exemplum>
+						<remarks>
+							<p>ANTIQUITY specification: The attribute <att>break</att> carrying the value "no" can be used on the elements <gi>lb</gi>, <gi>cb</gi>, <gi>pb</gi> and <gi>gb</gi>to indicate that the break appears within a word (without a hyphen). No space should be added behind the word fragment.</p>
+						</remarks>
+					</classSpec>
+					<classSpec type="atts" ident="att.written" mode="change">
+						<attList>
+							<attDef ident="hand" mode="change" usage="opt">
+								<valList type="semi" mode="replace">
+									<valItem ident="#m1">
+										<desc>First hand (as defined in header)</desc>
+									</valItem>
+									<valItem ident="#m2">
+										<desc>First corrector (as defined in header)</desc>
+									</valItem>
+									<valItem ident="#m3">
+										<desc>Third hand (as defined in header)</desc>
+									</valItem>
+									<valItem ident="#m4">
+										<desc>Fourth hand (as defined in header)</desc>
+									</valItem>
+									<valItem ident="#m5">
+										<desc>Fifth hand (as defined in header)</desc>
+									</valItem>
+									<valItem ident="#mr">
+										<desc>more recent hand than the main hand - Manus recentior (as defined in header)</desc>
+									</valItem>
+									<valItem ident="unknown">
+										<desc>Unknown hand</desc>
+									</valItem>
+								</valList>
+								<exemplum>
+									<p>ANTIQUITY source text example: Attribute <att>hand</att> on <gi>add</gi></p>
+									<egXML xmlns="http://www.tei-c.org/ns/Examples">... <add place="margin" hand="#m1">⸓ ἔδει</add>....</egXML>
+								</exemplum>
+								<exemplum>
+									<p>ANTIQUITY source text example: Attribute <att>hand</att> on <gi>subst</gi></p>
+									<egXML xmlns="http://www.tei-c.org/ns/Examples">... <subst hand="#m2"><del>.</del><add>,</add></subst>....</egXML>
+								</exemplum>
+								<remarks>
+									<p>ANTIQUITY specification: The attribute <att>hand</att> can be used on various elements.</p>
+								</remarks>
+							</attDef>
+						</attList>
+					</classSpec>
+					<!-- CHANGED ELEMENT SPECS -->
+					<elementSpec ident="abbr" module="core" mode="change">
+						<constraintSpec ident="abbr" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:abbr"> <sch:report test="@type='siglum' and not(parent::tei:witness or parent::tei:bibl[parent::tei:listBibl] or parent::tei:head[parent::tei:listWit])">An abbr element of type "siglum" must be a direct child of witness, bibl within listBibl, or head within listWit.</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="type" mode="change" usage="req">
+								<valList type="closed" mode="replace">
+									<valItem ident="siglum">
+										<desc>classifies abbreviation as siglum</desc>
+									</valItem>
+									<valItem ident="nomSac">
+										<desc>classifies an abbreviation as nomen sacrum</desc>
+									</valItem>
+									<valItem ident="suspension">
+										<desc>classifies an abbreviation as suspension (providing only the first letters and omitting the rest)</desc>
+									</valItem>
+								</valList>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>abbr type="nomSac"</tag> within <gi>choice</gi> [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> ... τῷ ἁγίω <choice> <expan>πνεύματι</expan> <abbr type="nomSac"> <hi rend="overline">πνι</hi> </abbr> </choice>, μηδὲν ἐπιτίθεσθαι ἡμῖν, ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>abbr type="suspension"</tag> within <gi>choice</gi> [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> ... οἰκονομική· προ<choice> <expan>κατα</expan> <abbr type="suspension">κτ</abbr> </choice>σκευάζουσα ὁδὸν τῆ δικαι ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>abbr type="siglum"</tag> within <gi>witness</gi> [//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <witness xml:id="Ab" corresp="pta0001.pta001.pta-msAb.xml"> <abbr type="siglum">Ab</abbr> <name key="PTAMS00011">Atheniensis 253</name>, <origDate>vor/um 1054</origDate>, <locus>f. 226v-232v</locus> </witness></egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="add" module="core" mode="change">
+						<attList>
+							<attDef ident="place" mode="change">
+								<valList type="closed">
+									<valItem ident="above">
+										<desc>Above the line</desc>
+									</valItem>
+									<valItem ident="below">
+										<desc>Below the line</desc>
+									</valItem>
+									<valItem ident="inline">
+										<desc>Inline</desc>
+									</valItem>
+									<valItem ident="margin">
+										<desc>In the margin (not further specified)</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="ana" mode="delete"/>
+							<attDef ident="atLeast" mode="delete"/>
+							<attDef ident="atMost" mode="delete"/>
+							<attDef ident="cause" mode="delete"/>
+							<attDef ident="cert" mode="delete"/>
+							<attDef ident="change" mode="delete"/>
+							<attDef ident="confidence" mode="delete"/>
+							<attDef ident="copyOf" mode="delete"/>
+							<attDef ident="corresp" mode="delete"/>
+							<attDef ident="evidence" mode="delete"/>
+							<attDef ident="exclude" mode="delete"/>
+							<attDef ident="extent" mode="delete"/>
+							<attDef ident="facs" mode="delete"/>
+							<attDef ident="instant" mode="delete"/>
+							<attDef ident="max" mode="delete"/>
+							<attDef ident="min" mode="delete"/>
+							<attDef ident="n" mode="delete"/>
+							<attDef ident="next" mode="delete"/>
+							<attDef ident="precision" mode="delete"/>
+							<attDef ident="prev" mode="delete"/>
+							<attDef ident="quantity" mode="delete"/>
+							<attDef ident="rend" mode="delete"/>
+							<attDef ident="rendition" mode="delete"/>
+							<attDef ident="resp" mode="delete"/>
+							<attDef ident="sameAs" mode="delete"/>
+							<attDef ident="scope" mode="delete"/>
+							<attDef ident="select" mode="delete"/>
+							<attDef ident="seq" mode="delete"/>
+							<attDef ident="source" mode="delete"/>
+							<attDef ident="status" mode="delete"/>
+							<attDef ident="style" mode="delete"/>
+							<attDef ident="subtype" mode="delete"/>
+							<attDef ident="synch" mode="delete"/>
+							<attDef ident="type" mode="delete"/>
+							<attDef ident="unit" mode="delete"/>
+							<attDef ident="xml:base" mode="delete"/>
+							<attDef ident="xml:lang" mode="delete"/>
+							<attDef ident="xml:space" mode="delete"/>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: Within corrections <tag>add</tag> is used to mark the *added text* enclosed in <gi>subst</gi>, accompanied by <gi>del</gi> [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <subst hand="#m2"> <del rend="erasure">ἀναλόγως</del> <add place="above">παραλόγως</add> </subst></egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: If the correction is the addition of diacritics to a letter the <tag>add</tag> is used mark the letter with the added diacritic <tag>add place="inline"</tag>. [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <subst> <del rend="repurposed">α</del> <add place="inline">ά</add> </subst> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>add</tag> for added text, not accompanied by a correction [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <add place="above" hand="#m2">hinzugefügter Text</add> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="app" module="textcrit" mode="change">
+						<constraintSpec ident="app" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:app"> <sch:report test="@type='witnesses' and (child::tei:lem or not(child::tei:rdg))">Attestation of witness needs rdg, but no lem</sch:report> <sch:report test="@type='variants' and not(child::tei:lem or child::tei:rdgGrp/tei:lem)">Variation needs a lem</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="ana" mode="delete"/>
+							<attDef ident="resp" mode="delete"/>
+							<attDef ident="source" mode="delete"/>
+							<attDef ident="type" mode="change" usage="req">
+								<valList type="closed" mode="replace">
+									<valItem ident="variants">
+										<desc>for indication of text variation</desc>
+									</valItem>
+									<valItem ident="witnesses">
+										<desc>for indication of witnesses (especially for the indication of change of witnesses in the text)</desc>
+									</valItem>
+								</valList>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>app type="variants"</tag> for text that has survived in different versions [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pt #Pc #Pb #Pd #My #Ma #Ha #Va #Ab">ἀπαστράπτει</lem> <rdg wit="#Pa #Be" xml:id="lac-Pa">ἀ</rdg> <witDetail wit="#Pa" target="#lac-Pa">Blattausfall.</witDetail> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>app type="variants"</tag> in case of overlapping, the element <gi>app</gi> is to be given priority [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <p>Διὰ τί ἐσαλεύθησαν θεμέλιοι τῆς δημιουργίας; <quote xml:id="qu1-1" next="#qu1-2">Τί σοι ἐστί,</quote> <app type="variants"> <lem wit="#Pc #Pt #My"> <quote xml:id="qu1-2" prev="#qu1-1">θάλασσα, ὅτι ἔφυγες; <ref decls="#biblical" cRef="LXX:Ps:113:3"/></quote> τί ἔλυσας τὸν ὅρον τοῦ νομοθέτου, τοῦ κελεύσαντός σοι <quote xml:id="qu2-1" next="#qu2-2">Μέχρι τούτου ἐλεύσῃ</quote> </lem> <rdg wit="#Pd" type="omission"/> </app> <quote xml:id="qu2-2" prev="#qu2-1">καὶ οὐχ ὑπερβήσῃ <ref decls="#biblical" cRef="LXX:Job:38:11"/></quote>;</p> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>app type="variants"</tag> if it exceeds a division level, this division must be given priority [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <div type="textpart" subtype="section" n="1">
+								<p>... <app type="variants" xml:id="app1-1" next="#app1-2"> <lem wit="#Pt #Pb #My #Ha #Va #Ab">οὐδὲ γάρ ἐστι καλὸν τὸ ἔξω τοῦ οἴκου τοῦ θεοῦ πολιτεύεσθαι.</lem> <rdg wit="#Pc #Pd #Ma">οὐδὲν</rdg> </app> </p>
+								</div> <div type="textpart" subtype="section" n="2">
+								<p> <app type="variants" xml:id="app1-2" prev="#app1-1"> <lem wit="#Pt #Pb #My #Ha #Va #Ab">εὑρήσεις</lem> <rdg wit="#Pc #Pd #Ma" cause="orthographic">εὑρήσης</rdg> </app> ... </p>
+								</div> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>app type="witnesses"</tag> for documenting all manuscripts that are witnessing the text - witStart [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="witnesses" xml:id="x3" next="#x4"> <rdg wit="#Ecl114"><witStart/></rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>app type="witnesses"</tag> for documenting all manuscripts that are witnessing the text - witEnd [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="witnesses"> <rdg wit="#Cat"> <witEnd/></rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>app type="witnesses"</tag> for documenting all manuscripts that are witnessing the text - lacunaStart [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="witnesses" xml:id="x1" next="#x2" corresp="#lac-Pa"> <rdg wit="#Pa #Be"><lacunaStart/></rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>app type="witnesses"</tag> for documenting all manuscripts that are witnessing the text - lacunaEnd [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="witnesses" xml:id="x2" prev="#x1" corresp="#lac-Pa"> <rdg wit="#Pa #Be"><lacunaEnd/></rdg> </app> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="bibl" module="core" mode="change">
+						<constraintSpec ident="bibl" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:bibl"> <sch:report test="current()[preceding-sibling::tei:listBibl or following-sibling::tei:listBibl]"><sch:name/> needs to be a child of a listBibl (sibling to the following or preceding listBibl)</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+					</elementSpec>
+					<elementSpec ident="biblStruct" module="core" mode="change">
+						<constraintSpec ident="biblStruct" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:biblStruct"> <sch:report test="current()[preceding-sibling::tei:listBibl or following-sibling::tei:listBibl]"><sch:name/> needs to be child of a listBibl (sibling to the following or preceding listBibl)</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+					</elementSpec>
+					<elementSpec ident="body" module="textstructure" mode="change">
+						<constraintSpec ident="body" scheme="schematron" xml:lang="eng">
+							<constraint><sch:rule context="tei:body"><sch:report test="not(tei:div[@type='edition' or @type='translation'
+										or @type='commentary' or @type='praefatio'])">The body element must contain at least one div of type "edition", "translation", "commentary" or "praefatio".</sch:report></sch:rule></constraint>
+						</constraintSpec>
+					</elementSpec>
+					<elementSpec ident="creation" module="header" mode="change">
+						<constraintSpec ident="creation" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:creation"> <sch:assert test="child::tei:date and child::tei:placeName"> Needs date and placeName as children </sch:assert> </sch:rule> </constraint>
+						</constraintSpec>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>creation</tag> within <gi>publicationStmt</gi> [//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <profileDesc> <creation> <date notBefore="0401" notAfter="0404"/> <placeName ref="https://pleiades.stoa.org/places/77402394">Constantinopolis</placeName> </creation> [...] </profileDesc> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="del" module="core" mode="change">
+						<constraintSpec ident="del" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:del"> <sch:report test="@rend='repurposed' and not(parent::tei:subst)">repurposed may only be used within a substitution</sch:report> <sch:report test="count(/tei:TEI/tei:teiHeader/tei:fileDesc/tei:sourceDesc/tei:msDesc) > 0 and not(@rend)">rend attribute is needed in transcriptions</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="rend" mode="change" usage="opt">
+								<valList type="closed" mode="replace">
+									<valItem ident="unmarked">
+										<desc>text to be replaced is not marked explicitly</desc>
+									</valItem>
+									<valItem ident="marker">
+										<desc>text to be replaced is marked only (by a dotted obelus or sim.)</desc>
+									</valItem>
+									<valItem ident="repurposed">
+										<desc>for use with added diacritics: letter before correction, without diacritics</desc>
+									</valItem>
+									<valItem ident="erasure"/>
+									<valItem ident="strikethrough"/>
+									<valItem ident="overwrite"/>
+									<valItem ident="expunction"/>
+									<valItem ident="underline"/>
+								</valList>
+							</attDef>
+							<attDef ident="hand" mode="change" usage="opt">
+								<valList type="semi" mode="replace">
+									<valItem ident="#mr">
+										<desc>manus recentior</desc>
+									</valItem>
+									<valItem ident="#m1">
+										<desc>First hand</desc>
+									</valItem>
+									<valItem ident="#m2">
+										<desc>First corrector</desc>
+									</valItem>
+									<valItem ident="#m3">
+										<desc>Third hand</desc>
+									</valItem>
+									<valItem ident="#m4">
+										<desc>Fourth hand (as defined in header)</desc>
+									</valItem>
+									<valItem ident="#m5">
+										<desc>Fifth hand (as defined in header)</desc>
+									</valItem>
+									<valItem ident="unknown">
+										<desc>Unknown hand</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="cause" mode="delete"/>
+							<attDef ident="unit" mode="delete"/>
+							<attDef ident="quantity" mode="delete"/>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>del</gi> for text deleted by the writer [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> [...] γηΐ<del rend="erasure" hand="#m2">ω</del>νων [...] </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>del</gi> in combination with <gi>gap</gi> [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <del rend="erasure" hand="#m2"> <gap reason="illegible" quantity="10" unit="character"/> </del> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>del</gi> within <gi>subst</gi> for corrections [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <subst hand="#m2"> <del rend="erasure">ἀναλόγως</del> <add place="above">παραλόγως</add> </subst> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="div" mode="change" module="textstructure">
+						<constraintSpec scheme="schematron" xml:lang="eng" ident="div">
+							<constraint>
+								<sch:rule context="tei:div">
+									<sch:report test="(@type='edition' or @type='translation' or @type='commentary') and not(parent::tei:body)"> A div of type "edition", "translation" or "commentary" must be a direct child of body.</sch:report><sch:report test="@type='textpart' and not(parent::tei:div/@type='textpart' or parent::tei:div/@type='edition' or parent::tei:div/@type='translation' or parent::tei:div/@type='commentary')"> div of @type="textpart" needs a parent div of @type="textpart" or @type="edition|translation|commentary" </sch:report> <sch:report test="(@type='edition' or @type='translation' or @type='commentary') and not(@xml:lang)"> div of @type="edition|translation|commentary" needs a language attribute </sch:report> <sch:report test="(@type='edition' or @type='translation' or @type='commentary') and not(contains(@n,'urn:cts'))"> div of @type="edition|translation|commentary" needs a reference to the URN </sch:report> <sch:report test="@type='textpart' and not(@n)"> @type=textpart needs to be numbered </sch:report><sch:report test="@type='praefatio' and (not(tei:div[@type='section']) or tei:div[not(@type='section')])">A praefatio must contain at least one div of type "section" and must not contain divs of any other type.</sch:report><sch:report test="@type='subsection' and not(parent::tei:div[@type='section'])">A div of type "subsection" must be a direct child of a div of type "section".</sch:report><sch:report test="@subtype and not(@type='textpart')"> @subtype may only be used together with @type=textpart </sch:report> <sch:report test="@ana and not(@subtype='commentary')">@ana may only be used together with @subtype=commentary </sch:report> <sch:report test="@type='edition' and count(descendant::tei:app[@type='variants']) > 0 and not(count(descendant::tei:app[@type='witnesses']) > 0)">If variants are encoded, also witnesses must be encoded (missing app[@type='witnesses'])</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="type" mode="change" usage="req">
+								<desc>ANTIQUITY attribute specification: <att>type</att> for the classification of content</desc>
+								<valList type="closed" mode="replace">
+									<valItem ident="edition">
+										<desc>to contain the text of the edition itself; may include multiple text-parts [level 1]</desc>
+									</valItem>
+									<valItem ident="translation">
+										<desc>to contain a translation of the text into one or more modern languages [level 1]</desc>
+									</valItem>
+									<valItem ident="commentary">
+										<desc>to contain the commentary to the edition [level 1]</desc>
+									</valItem>
+									<valItem ident="praefatio">
+										<desc>to contain the Praefatio to an edition [level 1]</desc>
+									</valItem>
+									<valItem ident="textpart">
+										<desc>used to divide a div of type edition, translation, commentary or textpart into multiple parts (fragments, columns, faces, etc.) [level 2 and below]</desc>
+									</valItem>
+									<valItem ident="section">
+										<desc>used to divide a div[type=praefatio] into multiple parts [level 2]</desc>
+									</valItem>
+									<valItem ident="subsection">
+										<desc>used to divide a div[type=praefatio]/div[type=section] into multiple parts [level 3]</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="subtype" mode="change">
+								<desc>ANTIQUITY attribute specification: <att>subtype</att> for the description of the text structure</desc>
+								<valList type="closed" mode="replace">
+									<valItem ident="part">
+										<desc>Part</desc>
+									</valItem>
+									<valItem ident="book">
+										<desc>Book</desc>
+									</valItem>
+									<valItem ident="homily">
+										<desc>Homily</desc>
+									</valItem>
+									<valItem ident="chapter">
+										<desc>Chapter</desc>
+									</valItem>
+									<valItem ident="verse">
+										<desc>Verse</desc>
+									</valItem>
+									<valItem ident="subdok">
+										<desc>Document belonging to a document of higher-order</desc>
+									</valItem>
+									<valItem ident="praefatio">
+										<desc>Preface to a book (n="praefatio")</desc>
+									</valItem>
+									<valItem ident="section">
+										<desc>Section</desc>
+									</valItem>
+									<valItem ident="subsection">
+										<desc>Subsection</desc>
+									</valItem>
+									<valItem ident="letter">
+										<desc>Letter</desc>
+									</valItem>
+									<valItem ident="fragment">
+										<desc>Fragment</desc>
+									</valItem>
+									<valItem ident="testimonium">
+										<desc>Testimonium</desc>
+									</valItem>
+									<valItem ident="commented">
+										<desc>Biblical verses or text, which is commented on (comment in @subtype=commentary or scholia)</desc>
+									</valItem>
+									<valItem ident="commentary">
+										<desc>Exegesis of a Biblical verse or a commentary to a text</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="ana" mode="change">
+								<desc>ANTIQUITY attribute specification: <att>ana</att> for categories in commentaries</desc>
+								<valList type="closed" mode="replace">
+									<valItem ident="scholia">
+										<desc>Scholia</desc>
+									</valItem>
+									<valItem ident="hexaplaric">
+										<desc>Hexaplaric readings</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="place" mode="change">
+								<desc>ANTIQUITY attribute specification: <att>place</att> for layout information for commentaries</desc>
+								<valList type="closed" mode="replace">
+									<valItem ident="marginal">
+										<desc>marginal commentary</desc>
+									</valItem>
+									<valItem ident="intercolumn">
+										<desc>Commentary between column of commented text and other commentary</desc>
+									</valItem>
+									<valItem ident="interlinear">
+										<desc>interlinear commentary</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="n" mode="change" usage="opt"/>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>div type="edition"</tag> on highest level [//body] </p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <body>
+								<div type="edition" xml:lang="grc" n="urn:cts:pta:pta0001.pta001.pta-MsAb">
+									<pb n="226v" facs="https://digitalcollections.nlg.gr/iiif/3001/EBE0253454.tif/full/full/0/default.jpg"/>
+									<head>
+										<note place="top"> <num>ΛΓ</num> </note>
+										<title>Τοῦ αὐτοῦ ὁμιλία <lb/> εἰς τὸν περι φύσεως νό<lb break="no"/> μον· <choice> <expan>κύριε</expan> <abbr type="nomSac"> <hi rend="overline">κε</hi> </abbr> </choice> <expan>εὐλόγησον</expan> </title>
+									</head>
+									<div type="textpart" subtype="section" n="1">
+										<p> <hi rend="initial">Π</hi>ᾶσα γραφὴ θεόπνευστος καὶ ὠφέ<lb break="no"/> λιμος· ἀρχὴν ἔχουσα καὶ πηγὴν <lb/> τῆς εὐσεβείας. τὸ <choice> <expan>πνεῦμα</expan> <abbr type="nomSac"> <hi rend="overline">πνα</hi> </abbr> </choice> τῆς ἀληθεί<lb break="no"/> ας· ἀπο γὰρ τοῦ ἁγίου καὶ προσκυ<lb break="no"/>...</p>
+									</div>
+								</div>
+								</body></egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>div type="commentary"</tag> [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <div type="commentary" xml:lang="eng" n="urn:cts:pta:pta0200.pta001.pta-com1" corresp="urn:cts:pta:pta0200.pta001.pta-syc1">
+								<div type="textpart" xml:lang="eng" subtype="section" xml:id="COM.EH3.0.0" corresp="#EH3.0.0 #TR.EH3.0.0" n="EH3.0.0">
+									<head>Commentary to EH 3.0.0</head>
+									<div type="textpart" xml:lang="eng" subtype="subsection" n="commentary">
+										<head>Comments</head>
+										<div type="textpart" xml:lang="eng" subtype="commentary" xml:id="COM.EH3.0.0.a" corresp="#EH3.0.0.a #TR.EH3.0.0.a" n="1" resp="#PMF">
+											<head>EH 3.0.0.a (PMF)</head>
+											<p> <label type="lemma"> <foreign xml:lang="syc">ܐܩܠܝܣܝܣܛܝܩܐ ܕܩܕܝܫܐ ܡܪܝ ܝܘܚܢܢ ܐܦܝܣܩܘܦܐ ܕܐܦܣܘܣ ܡܕܝܢܬܐ ܦܠܓܘܬܐ ܕܬܠܬ</foreign> “The Ecclesiastical History of Holy Mar John, the Bishop of the City of Ephesus: Part 3“:</label> The title we have assigned to the <bibl>EH</bibl> does not go back to <persName key="https://syriaca.org/person/74">John of Ephesus</persName> but is based primarily on the paratexts. This brief exposition summarizes the evidence for how John himself as well as later editors and scribes referred to the work. </p>
+											<p> </p>
+										</div>
+									</div>
+								</div>
+								<div type="textpart" xml:lang="eng" subtype="section" xml:id="COM.EH3.1.0" corresp="#EH3.1.0 #TR.EH3.1.0" n="EH3.1.0">
+									<head>Commentary to EH 3.1.0</head>
+									<div type="textpart" xml:lang="eng" subtype="subsection" n="commentary">
+										<head>Comments</head>
+										<div type="textpart" xml:lang="eng" subtype="commentary" xml:id="COM.EH3.1.0.a" corresp="#EH3.1.0.a #TR.EH3.1.0.a" n="1" resp="#PMF">
+											<head>EH 3.1.0.a (PMF)</head>
+											<p> <label type="lemma"> <foreign xml:lang="syc">ܣ̣ܦܪܐ ܩܕܡܝܐ</foreign> “Volume 1”</label>: The initial title for Book 1 is not extant, and we have supplied a short version of the title based on the title found at the end of the book (see <seg corresp="#EH3.1.42.CR.a #TR.EH3.1.42.CR.a #COM.EH3.1.42.CR.a">3.1.42</seg>).In general, short titles for books and chapters have been supplied when they are not extant to facilitate reading. For a discussion of the size of the lacuna at the beginning of the <bibl>EH</bibl>, see <seg corresp="#EH3.1.3.a #TR.EH3.1.3.a #COM.EH3.1.3.a">3.1.3.a</seg>. </p>
+										</div>
+									</div>
+								</div>
+								</div> </egXML>
+						</exemplum>
+						<exemplum>
+							<!-- No examples are currently available, as texts of this type have not yet been processed by the editorial team. Support for this type of text has not yet been implemented in the ANTIQUITY framework. -->
+							<p>ANTIQUITY source text example: <tag>div type="commentary" ana="hexaplaric|scholia"</tag> | <tag>div type="commentary" place="marginal|interlinear|intercolumn"</tag> [//body] </p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> </egXML>
+						</exemplum>
+						<exemplum>
+							<!-- No examples are currently available, as texts of this type have not yet been processed by the editorial team. Support for this type of text has not yet been implemented in the ANTIQUITY framework. -->
+							<p>ANTIQUITY source text example: <tag>div type="translation"</tag> [//body] </p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>div type="praefatio"</tag> [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <body>
+								<div type="praefatio" xml:lang="deu">
+									<div type="section" n="1">
+										<head>Vorbemerkung</head>
+										<p>Text</p>
+										<div type="subsection" n="1">
+											<head>Überschrift</head>
+											<p>Text</p>
+										</div>
+									</div>
+								</div>
+								<div type="edition">
+									<p>...</p>
+								</div>
+								</body> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="emph" module="core" mode="change">
+						<constraintSpec ident="emph" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:emph"> <sch:report test="not(ancestor::tei:div[@type='praefatio' or @type='translation' or @type='commentary'])"> <sch:name/> may only be used in the praefatio of an edition, in a translation or in a commentary</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>emph</gi> only be used in the praefatio of an edition, in a translation or in a commentary [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <div type="textpart" subtype="section" n="4">
+								<p>ἔστι δὲ τὰ πάντα παρ’ Ἑβραίοις στοιχεῖα δύο καὶ εἴκοσιν, ὧν τὸ μὲν πρῶτόν ἐστιν Ἄλφ, ὃ μεταληφθὲν εἰς τὴν Ἑλλάδα φωνὴν λέγοιτ’ ἂν <emph>μάθησις</emph>· τὸ δὲ δεύτερον Βήθ, ὃ μεθερμηνεύεται <emph>οἴκου</emph>· τὸ τρίτον Γίμελ, ὅ ἐστι <emph>πλήρωσις</emph>· τὸ τέταρτον Δέλθ, ὃ σημαίνει <emph>δέλτων</emph>· τὸ πέμπτον Η, ὅ ἐστιν <emph>αὕτη</emph>· ὁμοῦ δὲ τὰ πάντα ἀπαρτίζει τοιαύτην τινὰ διάνοιαν· <emph>μάθησις οἴκου, πλήρωσις δέλτων αὕτη</emph>. </p>
+								</div> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="encodingDesc" module="header" mode="change">
+						<constraintSpec scheme="schematron" xml:lang="eng" ident="encodingDesc">
+							<constraint> <sch:rule context="tei:encodingDesc"> <sch:assert test="child::tei:refsDecl[@n='CTS'] and child::tei:editorialDecl and child::tei:classDecl and child::tei:schemaRef">Needs refsDecl for CTS, editorialDecl, classDecl and schemaRef</sch:assert> </sch:rule> </constraint>
+						</constraintSpec>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>encodingDesc</gi> [//teiHeader] </p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <encodingDesc>
+								<refsDecl n="CTS">
+									<cRefPattern n="section" matchPattern="(.+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div[@type='edition']/tei:div[@n='$1'])"/>
+								</refsDecl>
+								<schemaRef key="v3" url="https://raw.githubusercontent.com/PatristicTextArchive/Schema/master/tei-pta.rng"/>
+								</encodingDesc> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="expan" module="core" mode="change">
+						<constraintSpec ident="expan" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:expan"> <sch:report test="not(parent::tei:choice)">expan may only be used within a choice element</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>expan</gi> in combination with <tag>abbr type="nomSac"</tag> within <gi>choice</gi> [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... τῷ ἁγίω <choice> <expan>πνεύματι</expan> <abbr type="nomSac"> <hi rend="overline">πνι</hi> </abbr> </choice>, μηδὲν ἐπιτίθεσθαι ἡμῖν, ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>expan</gi> in combination with <tag>abbr type="suspension"</tag> within <gi>choice</gi> [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> ... οἰκονομική· προ<choice> <expan>κατα</expan> <abbr type="suspension">κτ</abbr> </choice>σκευάζουσα ὁδὸν τῆ δικαι ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>expan</gi> in running text [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"><note hand="#m3" place="margin_outer">ὡρ<expan>αῖον</expan>...</note></egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="fileDesc" module="header" mode="change">
+						<constraintSpec scheme="schematron" xml:lang="eng" ident="fileDesc">
+							<constraint> <sch:rule context="tei:fileDesc"> <sch:assert test="child::tei:titleStmt and child::tei:publicationStmt and child::tei:sourceDesc">Needs titleStmt, publicationStmt and sourceDesc </sch:assert> </sch:rule> </constraint>
+						</constraintSpec>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>fileDesc</gi> in running text [//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <fileDesc>
+								<titleStmt>
+									<title xml:lang="la">Epistula synodalis (Ms Ps)</title>
+									<author key="#pta0013" ref="https://lobid.org/gnd/118648888">Amphilochius Iconiensis</author>
+									<respStmt>
+										<resp>transkribiert von</resp>
+										<persName xml:id="AvS" ref="https://lobid.org/gnd/124321291">Annette von Stockhausen</persName>
+									</respStmt>
+								</titleStmt>
+								<publicationStmt>
+									<authority>Berlin-Brandenburgische Akademie der Wissenschaften</authority>
+									<distributor>Patristic Text Archive</distributor>
+									<availability>
+										<licence target="https://creativecommons.org/licenses/by-sa/4.0/">Available under a Creative Commons Attribution ShareAlike 4.0 International License</licence>
+									</availability>
+									<date>2019</date>
+									<idno type="PTA">pta0013.pta003</idno>
+									<idno type="CPG">3243; 8596</idno>
+									<idno type="BHG"/>
+									<idno type="Aldama"/>
+									<idno type="Pinakes-Oeuvre">5717</idno>
+								</publicationStmt>
+								<sourceDesc> ... </sourceDesc>
+								</fileDesc> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="g" module="gaiji" mode="change">
+						<attList>
+							<attDef ident="type" mode="change" usage="req">
+								<valList type="closed" mode="replace">
+									<!--Symbols/characters available via the "Text Structure and Markup Symbols" menu-->
+									<valItem ident="diple">
+										<desc>Diple (U+003E)</desc>
+									</valItem>
+									<valItem ident="doubled_diple">
+										<desc>Doubled Diple (U+003E U+003E)</desc>
+									</valItem>
+									<valItem ident="dotted_diple">
+										<desc>Dotted Diple / Diple periestigmene (U+2E16)</desc>
+									</valItem>
+									<valItem ident="obelos">
+										<desc>Obelos / Obelos (U+2013)</desc>
+									</valItem>
+									<valItem ident="dotted_obelos">
+										<desc>Dotted obelos / Obelos periestigmenos (U+2E13)</desc>
+									</valItem>
+									<valItem ident="paragraphos">
+										<desc>Paragraphos (U+2E0F)</desc>
+									</valItem>
+									<valItem ident="forked_paragraphos">
+										<desc>Forked paragraphos (U+2E10)</desc>
+									</valItem>
+									<valItem ident="reversed_forked_paragraphos">
+										<desc>Reversed Forked Paragraphos (U+2E11)</desc>
+									</valItem>
+									<valItem ident="editorial_coronis">
+										<desc>Editorial Coronis (U+2E0E)</desc>
+									</valItem>
+									<valItem ident="hypodiastole">
+										<desc>Hypodiastole (U+2E12)</desc>
+									</valItem>
+									<valItem ident="downwards_ancora">
+										<desc>Downwards Ancora (U+2E14)</desc>
+									</valItem>
+									<valItem ident="upwards_ancora">
+										<desc>Upwards Ancora (U+2E15)</desc>
+									</valItem>
+									<!--Symbols/characters available via the "Reference Symbols" menu-->
+									<valItem ident="asteriskos">
+										<desc>Asteriskos (U+002A)</desc>
+									</valItem>
+									<valItem ident="reference_mark">
+										<desc>Reference Mark (U+203B)</desc>
+									</valItem>
+									<valItem ident="four_dot_mark">
+										<desc>Four Dot Mark (U+205B)</desc>
+									</valItem>
+									<valItem ident="dotted_cross">
+										<desc>Dotted Cross (U+205C)</desc>
+									</valItem>
+									<valItem ident="dagger">
+										<desc>Dagger (U+2020)</desc>
+									</valItem>
+									<valItem ident="double_dagger">
+										<desc>Double Dagger (U+2021)</desc>
+									</valItem>
+									<!--Symbols/characters available via the "Punctuation Marks" menu-->
+									<valItem ident="middle_dot">
+										<desc>Middle Dot / Ano Teleia (U+00B7)</desc>
+									</valItem>
+									<valItem ident="four_dot_punctuation">
+										<desc>Four Dot Punctuation (U+2058)</desc>
+									</valItem>
+									<valItem ident="five_dot_punctuation">
+										<desc>Five Dot Punctuation (U+2059)</desc>
+									</valItem>
+									<!--Symbols/characters available via the "Greek Special Characters" menu-->
+									<valItem ident="greek_capital_dotted_lunate_sigma">
+										<desc>Greek Capital Dotted Lunate Sigma / Sigma periestigmenon (U+03FE)</desc>
+									</valItem>
+									<valItem ident="greek_capital_reversed_dotted_lunate_sigma">
+										<desc>Greek Capital Reversed Dotted Lunate Sigma / Antisigma periestigmenon (U+03FF)</desc>
+									</valItem>
+									<valItem ident="greek_kai_symbol">
+										<desc>Greek Kai Symbol (U+03D7)</desc>
+									</valItem>
+									<!--Symbols/characters available via the "Greek Numeral Signs" menu-->
+									<valItem ident="greek_numeral_sign">
+										<desc>Greek Numeral Sign (U+0374)</desc>
+									</valItem>
+									<valItem ident="greek_lower_numeral_sign">
+										<desc>Greek Lower Numeral Sign (U+0375)</desc>
+									</valItem>
+								</valList>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>g type="diple"</tag>|<tag>g type="doubled_diple"</tag> in case of quotations marked with a diple (single or double) in the margin [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... <lb/><g type="diple"/>προσέχετε φησὶ λαός μου τῶι νόμωι μου· κλίνατε τὸ οὖς ὑμῶν εἰς τὰ ῥήματα ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>g type="obelos"</tag> in case of a textual mark indicating suspected interpolation [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <seg xml:id="alpha"> <g type="obelos"/> Εν ἀρχῇ ἐποίησεν ὁ θεὸς τὸν οὐρανὸν καὶ τὴν γῆν.</seg></egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>g type="paragraphos"</tag> in case of a line, marked in the manuscript with a paragraphos in the margin [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> ... σεαυτῶ δὲ οὐδὲ οἰκτρὸς μαθητής; μεγάλης ἐστὶ καὶ γενναίας <lb/> <g type="paragraphos"/> ψυχῆς, τὸ ἐν ἀκμῆ τῶν παθῶν φιλοσοφεῖν· εἴ τις δύναται ἐφ’ ἑκά<lb break="no"/> ...</egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="gap" module="core" mode="change">
+						<constraintSpec ident="gap" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:gap"> <sch:report test="@quantity and @extent">gap may have @quantity (a figure) or @extent (a descriptive text value) but not both</sch:report> <sch:report test="@quantity and not(@unit)">If gap has @quantity then @unit is required</sch:report> <sch:report test="not(@reason='missing') and ancestor::tei:supplied[not (@reason='undefined')]"> A gap within supplied text must have reason="missing", unless the supplied element has reason="undefined".</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="reason" mode="replace" usage="req">
+								<valList type="closed">
+									<valItem ident="damage">
+										<desc>Physical damage</desc>
+									</valItem>
+									<valItem ident="fenestra">
+										<desc>Blank space within the text, left blank by the scribe</desc>
+									</valItem>
+									<valItem ident="illegible">
+										<desc>Traces of text remain on the surface but cannot be interpreted</desc>
+									</valItem>
+									<valItem ident="missing">
+										<desc>Editor thinks that there is text missing, even if there are no physical traces in a manuscript</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="unit" mode="change" usage="opt">
+								<valList type="closed" mode="replace">
+									<valItem ident="character">
+										<desc>Character</desc>
+									</valItem>
+									<valItem ident="word">
+										<desc>Word</desc>
+									</valItem>
+									<valItem ident="line">
+										<desc>Line</desc>
+									</valItem>
+									<valItem ident="page">
+										<desc>Page</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="extent" mode="change" usage="opt">
+								<valList type="closed" mode="replace">
+									<valItem ident="unknown">
+										<desc>extent of missing/illegible/damaged text unknown</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="quantity" mode="change" usage="opt"/>
+							<attDef ident="dur" mode="delete"/>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>gap</gi> in case of unreadable text [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... <gap reason="illegible" quantity="10" unit="character"/> ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>gap</gi> in case of a gap in the text caused by damage [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... <gap reason="damage" quantity="2" unit="word"/> ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>gap</gi> in case of a gap in the text caused by various reasons [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... <gap reason="fenestra" quantity="10" unit="character"/> ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>gap</gi> within <gi>del</gi> in case of a gap created by the destruction of text by the scribe [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... <del rend="erasure" hand="#m2"><gap reason="illegible" quantity="10" unit="character"/></del> ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>gap</gi> in case the editor suspects a gap in the surviving text [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... Ταῦτα λέγω εἰς <gap reason="missing" unit="word" quantity="3"/> ση τοὺς καταφεύγοντας κατέλαβεν τότε κατακλυσμός, ...</egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="handShift" module="transcr" mode="change">
+						<constraintSpec ident="handShift" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:handShift"> <sch:assert test="@medium or @scribeRef or @scriptRef">medium, scribeRef or scriptRef is needed.</sch:assert> </sch:rule> </constraint>
+						</constraintSpec>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>handShift</gi> in case the writer changes in the text [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... <pb n="228r"/> <handShift scribeRef="#m2"/>ὃς φησὶ πρὸς αὐτόν· κορ<lb break="no"/>νήλιε· ...</egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="hi" module="core" mode="change">
+						<attList>
+							<attDef ident="rend" mode="replace" usage="req">
+								<valList type="closed">
+									<valItem ident="initial">
+										<desc>Initial</desc>
+									</valItem>
+									<valItem ident="ekthesis">
+										<desc>Ekthesis</desc>
+									</valItem>
+									<valItem ident="majuscule">
+										<desc>Word in uppercase/capitals</desc>
+									</valItem>
+									<valItem ident="rubricated">
+										<desc>Word or letter is rubricated</desc>
+									</valItem>
+									<valItem ident="overline">
+										<desc>Line over a letter</desc>
+									</valItem>
+									<valItem ident="underline">
+										<desc>Line under a letter</desc>
+									</valItem>
+									<valItem ident="subscript">
+										<desc>rendition as subscript</desc>
+									</valItem>
+									<valItem ident="superscript">
+										<desc>rendition as superscript</desc>
+									</valItem>
+								</valList>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>hi rend="initial "</tag>| <tag>hi rend="ekthesis"</tag> in case of highlighted text at the beginning of new sections [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... <hi rend="ekthesis">θ</hi>ησαυροὶ, ψυχὰς εὐφραίνοντες· ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>hi rend="rubricated "</tag>| <tag>hi rend="overline"</tag>|<tag>hi rend="underline"</tag>|<tag>hi rend="majuscule"</tag> in case of highlighted text[//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... <hi rend="majuscule">ὁ</hi> ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>hi rend="superscript"</tag>| <tag>hi rend="subscript"</tag> in case of superordinated or subordinated text [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"><abbr type="siglum">b<hi rend="superscript">2</hi></abbr></egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="keywords" module="header" mode="change">
+						<constraintSpec ident="keywords" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:keywords"> <sch:assert test="child::tei:term">Needs term as child</sch:assert> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="scheme" mode="change" usage="req">
+								<valList type="closed" mode="replace">
+									<valItem ident="#comphistsem">
+										<desc>Value one of: Biblical, Theological (Bible Exegesis, Dogmatic Treatise, Polemics), Liturgical, Paraenetic (Sermon, Treatise), Religious Practical, Legal, Administrative, Scholarly (Florilegium, Commentary, Treatise), Educational, Medical, Polemic, Oratory, Historiography, Biographical (Hagiography, Biography, Autobiography), Letters, Inscriptions. (Values in parentheses as second term.)</desc>
+									</valItem>
+									<valItem ident="#editionstatus">
+										<desc>Value one of: critical-edition, critical-edition-no-app, critical-edition-outdated, pre-critical-edition</desc>
+									</valItem>
+								</valList>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>keywords scheme="#comphistsem"</tag> within //profileSec/textClass to indicate the genre (following https://www.comphistsem.org/46.html) [//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <textClass> <keywords scheme="#comphistsem"> <term>Paraenetic</term> <term>Sermon</term> </keywords> <keywords scheme="#editionstatus">... </keywords> </textClass></egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>keywords scheme="#editionstatus"</tag> within //profileSec/textClass to indicate the the type of edition [//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <textClass> <keywords scheme="#comphistsem">...</keywords> <keywords scheme="#editionstatus"> <term>pre-critical-edition</term> </keywords> </textClass> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="label" module="core" mode="change">
+						<constraintSpec ident="label" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:label"> <sch:report test="@type='attribution' and not(ancestor::tei:div[@type='edition'])">A label of type "attribution" may only be used within a div of type "edition".</sch:report> <sch:report test="@type='lemma' and not(ancestor::tei:div[@type='commentary'])">A label of type "lemma" may only be used within a div of type "commentary".</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="type" mode="change" usage="req">
+								<valList type="closed" mode="replace">
+									<valItem ident="attribution">
+										<desc>Contains a label or heading used to attribute text (for example a quote in a catena) to an author</desc>
+									</valItem>
+									<valItem ident="lemma">
+										<desc>Contains a label or heading used to mark up the lemma a commentary comments on.</desc>
+									</valItem>
+								</valList>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>label type="attribution"</tag> is used as a heading-like element, such as the attribution of a quote to an author listed in the margin or highlighted in the text [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <p><label type="attribution"> <persName key="PTA_P00001">Χρυσοστόμου</persName>. </label> Προκαταλαμβάνει τὸν ἀκροατὴν τοῖς ἐπαίνοις· ὥστε μηδὲ ἄκοντα ἀποστῆναι. </p> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>label type="lemma"</tag> contains a label or heading used to mark up the lemma a commentary comments on. [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <p><label type="lemma"><foreign xml:lang="syc">ܚܒ̈ܠ̣ܐ ܕܚܪܬܐ</foreign> “the final birth pangs”:</label> Late antique Christians expected the Last Judgment ...</p> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="lem" module="textcrit" mode="change">
+						<constraintSpec ident="lem" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:lem"> <sch:assert test="@wit|@resp|@source">The wit, resp, or source attribute of <sch:name/> is required.</sch:assert> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="type" mode="change">
+								<valList type="closed" mode="replace">
+									<valItem ident="conjecture">
+										<desc>variant is a conjecture (sc. /coniecit/)</desc>
+									</valItem>
+									<valItem ident="correction">
+										<desc>variant is a correction of an error (for example spelling error), not as far reaching as a conjecture (sc. /correxit/)</desc>
+									</valItem>
+									<valItem ident="proposition">
+										<desc>variant is a proposition of a conjecture (sc. /proposuit/ or /dubitanter/)</desc>
+									</valItem>
+									<valItem ident="deletion">
+										<desc>variant is a deletion (by an editor or a scribe in contrast to an omission)</desc>
+									</valItem>
+									<valItem ident="addition">
+										<desc>variant is an addition</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="ana" mode="delete"/>
+							<attDef ident="cause" mode="delete"/>
+							<attDef ident="cert" mode="delete"/>
+							<attDef ident="change" mode="delete"/>
+							<attDef ident="exclude" mode="delete"/>
+							<attDef ident="rend" mode="delete"/>
+							<attDef ident="rendition" mode="delete"/>
+							<attDef ident="require" mode="delete"/>
+							<attDef ident="select" mode="delete"/>
+							<attDef ident="style" mode="delete"/>
+							<attDef ident="synch" mode="delete"/>
+							<attDef ident="resp" mode="change">
+								<desc>indicates the one responsible (editor, not in a printed edition)</desc>
+							</attDef>
+							<attDef ident="source" mode="change">
+								<desc>indicates the source of a variant (an earlier edition)</desc>
+							</attDef>
+							<attDef ident="wit" mode="change">
+								<desc>indicates the witness (manuscript)</desc>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>lem</tag> contains the reconstructed or primary text in case of variants, <att>wit</att> pointing to it's text witnesses [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pt #Pc #Pb #Pd #My #Ma #Ha #Va #Ab">ἀπαστράπτει</lem> <rdg wit="#Pa #Be" xml:id="lac-Pa">ἀ</rdg> <witDetail wit="#Pa" target="#lac-Pa">Blattausfall.</witDetail> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: self-closing <tag>lem</tag> in case of additions, omissions and gaps (suspected by the editor) [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pt #Pc #Pd #Ma #My"/> <rdg wit="#Ha #Pa #Be" type="addition">καὶ περὶ τοῦ ἁγίου πνεύματος</rdg> <rdg wit="#Pb #Va" type="addition">λόγος πάνυ ὠφέλιμος</rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>lem resp="#..." type="conjecture"</tag> in case of an emendation by the editor (or an older one that the editor joins) [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem resp="#AvS" type="conjecture">καθʼ ἑκάστην <supplied reason="omitted">ἡμέραν</supplied> </lem> <rdg wit="#Pb #Ha #Va">καθʼ ἑκάστην</rdg> <rdg wit="#Pt #Pc #Pd #Ma #My #Ab" type="omission"/> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>lem resp="#..." type="correction"</tag> in case of corrections of minor errors (or orthographic normalisations) by the editor [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem resp="#AvS" type="correction">οὐκ</lem> <rdg wit="#Pa #Be #Pb #Va #Ha #Pt #Pc #Pd #Ma #My #Ab">οὐχ</rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>lem resp="#..." type="deletion"</tag> in case of text deleted by the editor [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem resp="#AvS" type="deletion"/> <rdg wit="#Pa #Be #Pb #Va #Ha #Pt #Pc #Pd #Ma #My #Ab">οὐκ</rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>lem resp="#..." type="addition"</tag> in case of text added by emendation by the editor [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem resp="#AvS" type="addition"> <supplied>εἰ</supplied> </lem> </app></egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>lem</tag> in case of variants within variants [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pb #Pt #Pc #Pa #Be #Pd #Ma #My #Ha #Va">οὐδεμίαν <app type="variants"> <lem wit="#Pt #Pc #Pa #Be #Pd #Ma #My #Ha #Va">εὑρήσεις</lem> <rdg wit="#Pb" cause="orthographic">εὑρήσῃς</rdg> </app> </lem> <rdg wit="#Ab" type="omission"/> </app> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="milestone" module="core" mode="change">
+						<attList>
+							<attDef ident="unit" mode="change" usage="req">
+								<valList type="semi">
+									<valItem ident="section">
+										<desc>marks the break between two sections</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="n" mode="change" usage="opt"/>
+							<attDef ident="edRef" mode="change" usage="req"/>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>milestone</tag> refering to a bibliographic entry in the teiHeader [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"><div type="textpart" subtype="section" n="1">
+								<p> <milestone unit="section" edRef="#Whittaker" n="1"/>Text </p>
+								</div></egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>milestone</tag> refering to an edition that exist in the PTA. [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"><div type="textpart" subtype="section" n="1">
+								<p>... <milestone unit="section" edRef="urn:cts:pta:pta0013.pta003.pta-grc1" n="1"/> ...</p>
+								</div></egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="msIdentifier" module="msdescription" mode="change">
+						<attList>
+							<attDef ident="xml:id" mode="change" usage="req">
+								<desc>needs an id to be used by CollateX</desc>
+							</attDef>
+							<attDef ident="corresp" mode="change" usage="opt">
+								<desc>reference to a database ID</desc>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>msIdentifier</tag>, carrying <att>xml:id</att>, which is needed for the identification of the manuscript during collation. [//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <msDesc> <msIdentifier xml:id="Athen_253"> <settlement>Athen</settlement> <repository>Ethnikê Bibliothêkê tês Hellados (EBE)</repository> <idno>253</idno> <altIdentifier type="diktyon"> <idno>2549</idno> </altIdentifier> </msIdentifier> <physDesc>...</physDesc> </msDesc> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="name" module="core" mode="change">
+						<constraintSpec ident="name" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:name"> <sch:report test="not(parent::tei:witness)">name may only be used within a witness element</sch:report> <sch:assert test="@key">name within a witness element needs to carry @key </sch:assert> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="key" mode="change" usage="rec">
+								<desc>If a more detailed description of a manuscript named exists in a separate file, refer to it via <att>key</att> attribute.</desc>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>name</tag> within <gi>witness</gi>[//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <witness xml:id="La" corresp="pta0013.pta003.pta-MsLa.xml"> <abbr type="siglum">La</abbr> <name key="PTAMS00566">Laurentianus Plut. IV 12</name> <origDate notBefore="1401" notAfter="1500">s. XV</origDate> <locus>f. 131v–133v</locus> </witness> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="note" module="core" mode="change">
+						<constraintSpec ident="note" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:note"> <sch:report test="parent::tei:app[@type='variants'] and not(@resp)">If it is a note to a variant, it needs a @resp</sch:report> <sch:report test="@corresp and not(parent::tei:app)">@corresp may only be used in a note in an apparatus.</sch:report> <sch:report test="@type='commentary' and not(@resp)">If it is a commenting note, it needs a @resp</sch:report> <sch:report test="@place and @type">@place (i.e. in transcriptions annotating notes in the manuscript) and @type (i.e. note is a commenting note) may not be used together</sch:report> <sch:report test="ancestor::tei:div[@type='praefatio'] and (@type or @resp or @corresp)">Notes in the praefatio must not carry the attributes type, resp or corresp.</sch:report> <sch:report test="ancestor::tei:div[@type='edition'] and @type='explanation'">A note of type "explanation" may not be used within a div of type "edition".</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="place" mode="replace" usage="opt">
+								<valList type="closed">
+									<valItem ident="top">
+										<desc>On top of page (without further specification)</desc>
+									</valItem>
+									<valItem ident="top_inner">
+										<desc>On top of page (inner/right margin)</desc>
+									</valItem>
+									<valItem ident="top_outer">
+										<desc>On top of page (outer/left margin)</desc>
+									</valItem>
+									<valItem ident="top_center">
+										<desc>On top of page (centered)</desc>
+									</valItem>
+									<valItem ident="bottom">
+										<desc>On bottom of page (without further specification)</desc>
+									</valItem>
+									<valItem ident="bottom_inner">
+										<desc>On bottom of page (inner/right margin)</desc>
+									</valItem>
+									<valItem ident="bottom_outer">
+										<desc>On bottom of page (outer/left margin)</desc>
+									</valItem>
+									<valItem ident="bottom_center">
+										<desc>On bottom of page (centered)</desc>
+									</valItem>
+									<valItem ident="margin_inner">
+										<desc>On the inner/right margin</desc>
+									</valItem>
+									<valItem ident="margin_outer">
+										<desc>On the outer/left margin</desc>
+									</valItem>
+									<valItem ident="intercolumn">
+										<desc>Between columns of text</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="type" mode="change" usage="opt">
+								<valList type="closed" mode="replace">
+									<valItem ident="commentary">
+										<desc>Commenting note</desc>
+									</valItem>
+									<valItem ident="explanation">
+										<desc>Explanatory note (to be used in translations)</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="corresp" mode="change" usage="opt">
+								<desc>References the variant the note comments on.</desc>
+							</attDef>
+							<attDef ident="resp" mode="change" usage="opt">
+								<desc>Points to the author of the note</desc>
+							</attDef>
+							<attDef ident="ana" mode="delete"/>
+							<attDef ident="rendition" mode="delete"/>
+							<attDef ident="subtype" mode="delete"/>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>note</tag> for citation references within sourceDesc/listPerson/person [//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <listPerson> <person xml:id="AvS"> <persName ref="http://d-nb.info/gnd/124321291"> <abbr type="siglum">AvS</abbr> <forename>Annette</forename> <surname>von Stockhausen</surname> </persName> <note>Zitiert in <ref target="#Sav">Savile</ref>.</note> </person> </listPerson> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>note</tag> in case of footnotes within <tag>div type="praefatio"</tag> (may contian <gi>bibl</gi> [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <p> Daneben gibt es Sonderfehler von <ref target="#Pg">Pg</ref> gegenüber allen anderen Handschriften, aber keinen von <ref target="#Vi">Vi</ref>, so dass <ref target="#Pg">Pg</ref> als Abschrift von <ref target="#Vi">Vi</ref> anzusehen ist, die wiederum selbst eine Abschrift von <ref target="#La">La</ref> ist.<note>Diese Abhängigkeitsverhältnisse konnten auch <bibl>Kotter, Die Schriften des Johannes von Damaskos IV, Patristische Texte und Studien 22, Berlin/New York 1981, 345 f.348</bibl> und <ref target="#Savvidis">Savvidis, 396 f.</ref> anhand der von ihnen jeweils edierten Texte aufzeigen.</note> </p> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>note</tag> - Commenting on text-critical decisions [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pt #Pc #Pb #Pd #My #Ma #Ha #Va #Ab">ἀπαστράπτει</lem> <rdg wit="#Pa #Be">ἀ</rdg> <note corresp="#Pa" resp="#CB">Blattausfall.</note> <rdg source="#X" type="conjecture">ἀπαστράπτεις</rdg> <note corresp="#X" resp="#CB">Diese Konjektur erscheint nicht sinnvoll, weil...</note> <note resp="#CB">Sich auf die gesamte Variante beziehende Anmerkung</note> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>note</tag> for marginalia [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <note place="margin_outer">ΓΡ ἐδέχθησαν:-</note> <note place="margin_outer" hand="#m2">οὕτω διὰ τῆς σωτῆρος υἱοῦ τοῦ θεοῦ καὶ λόγου <lb/> συγκαταβάσεως ἐπλουτίσθη</note> <note hand="#m3" place="margin_outer">ὡρ<expan>αῖον</expan></note> <note place="top_inner" hand="#mr">λόγος <num>ΚΔ'</num><lb/> περὶ φύσεως νόμου</note> <title>Τοῦ αὐτοῦ ὁμιλία εἰς τὸν περι φύσεως νόμον</title> <note place="margin_outer"><num>ΚΓ</num></note> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="origDate" module="msdescription" mode="change">
+						<constraintSpec ident="origDate" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:origDate"> <sch:report test="@notBefore and not(@notAfter)">notBefore and notAfter need to be used together</sch:report> <sch:report test="@notAfter and not(@notBefore)">notBefore and notAfter need to be used together</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="evidence" mode="delete"/>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>origDate</tag> within <gi>witness</gi> carrying <att>notBefore</att> and <att>notAfter</att> or <att>when</att> if needed [//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <witness xml:id="La" corresp="pta0013.pta003.pta-MsLa.xml"> <abbr type="siglum">La</abbr> <name key="PTAMS00566">Laurentianus Plut. IV 12</name> <origDate notBefore="1401" notAfter="1500">s. XV</origDate> <locus>f. 131v–133v</locus> </witness> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="pb" module="core" mode="change">
+						<attList>
+							<attDef ident="n" mode="change" usage="req"/>
+							<attDef ident="facs" mode="change" usage="opt"/>
+							<attDef ident="edRef" mode="change" usage="opt"/>
+							<attDef ident="xml:id" mode="change" usage="opt"/>
+							<attDef ident="break" mode="change" usage="opt"/>
+							<attDef ident="xml:lang" mode="delete"/>
+							<attDef ident="xml:base" mode="delete"/>
+							<attDef ident="xml:space" mode="delete"/>
+							<attDef ident="rend" mode="delete"/>
+							<attDef ident="style" mode="delete"/>
+							<attDef ident="rendition" mode="delete"/>
+							<attDef ident="corresp" mode="delete"/>
+							<attDef ident="synch" mode="delete"/>
+							<attDef ident="sameAs" mode="delete"/>
+							<attDef ident="copyOf" mode="delete"/>
+							<attDef ident="next" mode="delete"/>
+							<attDef ident="prev" mode="delete"/>
+							<attDef ident="exclude" mode="delete"/>
+							<attDef ident="select" mode="delete"/>
+							<attDef ident="ana" mode="delete"/>
+							<attDef ident="change" mode="delete"/>
+							<attDef ident="cert" mode="delete"/>
+							<attDef ident="resp" mode="delete"/>
+							<attDef ident="source" mode="delete"/>
+							<attDef ident="type" mode="delete"/>
+							<attDef ident="subtype" mode="delete"/>
+							<attDef ident="ed" mode="delete"/>
+							<attDef ident="spanTo" mode="delete"/>
+							<attDef ident="generatedBy" mode="delete"/>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>pb</tag> for page beginnings, carrying <att>n</att> (required for page number) and <att>facs</att> (optional link to a digital facsimile) [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <pb n="227r" facs="https://digitalcollections.nlg.gr/iiif/3001/EBE0253455.tif/full/full/0/default.jpg"/> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>pb</tag> for page beginnings, carrying <att>edRef</att> to refer to the manuscript or edition [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <pb n="126r" edRef="#La"/> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="profileDesc" module="header" mode="change">
+						<constraintSpec ident="profileDesc" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:profileDesc"> <sch:assert test="child::tei:creation and child::tei:textClass">Needs creation and textClass as children</sch:assert> </sch:rule> </constraint>
+						</constraintSpec>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>profileDesc</tag> [//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">
+								<profileDesc>
+									<creation>
+										<date><!--Date of creation--></date>
+										<placeName><!--Place or region of creation--></placeName>
+									</creation>
+									<textClass>
+										<keywords scheme="#comphistsem">
+											<term><!--Genre--></term>
+										</keywords>
+										<keywords scheme="#editionstatus">
+											<term><!--Edition status--></term>
+										</keywords>
+									</textClass>
+								</profileDesc>
+							</egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="quote" module="core" mode="change">
+						<constraintSpec ident="quote" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:quote"> <sch:report test="@prev[not(starts-with(.,'#'))]">The value for the attribute prev needs to start with #</sch:report> <sch:report test="@next[not(starts-with(.,'#'))]">The value for the attribute next needs to start with #</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="type" mode="change" usage="opt">
+								<valList type="closed" mode="replace">
+									<valItem ident="marked">
+										<desc>Quotation that is introduced or otherwise marked</desc>
+									</valItem>
+									<valItem ident="unmarked">
+										<desc>Quotation not marked by the author as quotation</desc>
+									</valItem>
+									<valItem ident="paraphrasis">
+										<desc>Paraphrastic quotation (most times better not marked as quotation at all, but as allusion)</desc>
+									</valItem>
+								</valList>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>quote type="marked"</tag>|<tag>quote type="unmarked"</tag> for marked and unmarked quotations [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <quote type="marked">Καὶ προσκολληθήσεται πρὸς τὴν γυναῖκα αὐτοῦ, καὶ ἔσονται οἱ δύο εἰς σάρκα μίαν <ref decls="#biblical" cRef="LXX:Gn:2:24"/></quote>, οὕτως ἡ ψυχὴ ἑνουμένη τῷ θεῷ λόγῳ βοᾷ· <quote type="marked">Ἐκολλήθη ἡ ψυχή μου ὀπίσω σου· ἐμοῦ δὲ ἀντελάβετο ἡ δεξιά σου. <ref decls="#biblical" cRef="LXX:Ps:62:9"/></quote> Εἶχεν οὖν ἡ παλαιὰ συναγωγὴ ἄνδρα τὸν νόμον, ὡς μαρτυρεῖ Ἡσαΐας σήμερον διὰ τοῦ ἀποστόλου φθεγξάμενος·... </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <tag>quote type="paraphrasis"</tag> for paraphrased quotations [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> ... Du willst, dass ich dir aus einer deutlichen Tatsache die Wahrheit zeige, die diesem Gesagten nahe kommt. Betrachte genau! <quote type="paraphrasis"> Mose ordnete als Gesetzgeber an, dass sich die zwölf Stämme Israels teilen sollten, die einen sechs Stämme sollten zum Berg Gebon/Gaibal, die anderen sechs zum Berg Gerizim hinaufgehen. Und er befahl, die einen sollten segnen, die anderen sollten verfluchen. <ref decls="#biblical" cRef="PES:Dt:27:11-13"/> </quote> ... </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>quote</tag> in case of overlapping, the element <gi>app</gi> has to be given priority [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <p>Διὰ τί ἐσαλεύθησαν θεμέλιοι τῆς δημιουργίας; <quote xml:id="qu1-1" next="#qu1-2">Τί σοι ἐστί,</quote> <app type="variants"> <lem wit="#Pc #Pt #My"> <quote xml:id="qu1-2" prev="#qu1-1">θάλασσα, ὅτι ἔφυγες; <ref decls="#biblical" cRef="LXX:Ps:113:3"/></quote> τί ἔλυσας τὸν ὅρον τοῦ νομοθέτου, τοῦ κελεύσαντός σοι <quote xml:id="qu2-1" next="#qu2-2">Μέχρι τούτου ἐλεύσῃ</quote> </lem> <rdg wit="#Pd" type="omission"/> </app> <quote xml:id="qu2-2" prev="#qu2-1">καὶ οὐχ ὑπερβήσῃ <ref decls="#biblical" cRef="LXX:Job:38:11"/></quote>;</p> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="rdg" module="textcrit" mode="change">
+						<constraintSpec ident="rdg" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:rdg"> <sch:report test="ancestor::tei:app[1][@type='witnesses']
+										and not(child::tei:witStart or child::tei:witEnd
+										or child::tei:lacunaStart or child::tei:lacunaEnd)">Witnesses need witStart, witEnd, lacunaStart or lacunaEnd</sch:report>
+									<sch:report test="ancestor::tei:app[1][@type='witnesses'] and @resp">
+										The resp attribute is not allowed in witness attestation.
+									</sch:report>
+									<sch:report test="ancestor::tei:app[1][@type='witnesses'] and not(@wit or @source)">
+										Witness attestation requires a wit or source attribute.
+									</sch:report>
+									<sch:report test="ancestor::tei:app[1][@type='variants'] and not(@wit or @resp or @source)">
+										A rdg element within an app of type "variants" must
+										have at least one of the attributes wit, resp or source.
+									</sch:report><sch:report test="descendant::tei:persName">rdg may not contain an annotated person</sch:report> <sch:report test="descendant::tei:placeName">rdg may not contain an annotated place</sch:report> <sch:report test="descendant::tei:orgName">rdg may not contain an annotated organisation</sch:report> <sch:report test="@cert and not(@type='proposition')">cert may only be used in case of a proposition</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="type" mode="change">
+								<valList type="closed" mode="replace">
+									<valItem ident="addition">
+										<desc>cause for variant is an addition</desc>
+									</valItem>
+									<valItem ident="deletion">
+										<desc>cause for variant is a deletion</desc>
+									</valItem>
+									<valItem ident="omission">
+										<desc>cause for variant is an omission</desc>
+									</valItem>
+									<valItem ident="illegible">
+										<desc>cause for variant is that the text is illegible</desc>
+									</valItem>
+									<valItem ident="damage">
+										<desc>cause for variant is that the text is physically damaged</desc>
+									</valItem>
+									<valItem ident="fenestra">
+										<desc>cause for variant is that there is fenestra in text (by scribe)</desc>
+									</valItem>
+									<valItem ident="transposition">
+										<desc>cause for variant is a transposition</desc>
+									</valItem>
+									<valItem ident="correction">
+										<desc>cause for variant is a correction (of a small error in the manuscript tradition)</desc>
+									</valItem>
+									<valItem ident="conjecture">
+										<desc>cause for variant is a conjecture</desc>
+									</valItem>
+									<valItem ident="proposition">
+										<desc>proposes a conjecture (sc. /proposuit/ or /dubitanter/)</desc>
+									</valItem>
+									<valItem ident="lacunam_indicavit">
+										<desc>conjecture of a gap</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="cause" mode="change">
+								<valList type="closed" mode="replace">
+									<valItem ident="orthographic">
+										<desc>marks a variant which is only orthographic (for example because of itacism)</desc>
+									</valItem>
+									<valItem ident="homoiarkton">
+										<desc>marks a variant which is probably caused by homoiarkton</desc>
+									</valItem>
+									<valItem ident="homoioteleuton">
+										<desc>marks a variant which is probably caused by homoioteleuton</desc>
+									</valItem>
+									<valItem ident="saut_du_meme">
+										<desc>marks a variant which is probably caused by a saut du même au même</desc>
+									</valItem>
+									<valItem ident="dittography">
+										<desc>marks a variant which is probably caused by dittography</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="resp" mode="change">
+								<desc>indicates the one responsible (editor, not in a printed edition)</desc>
+							</attDef>
+							<attDef ident="source" mode="change">
+								<desc>indicates the source of a variant (an earlier edition)</desc>
+							</attDef>
+							<attDef ident="wit" mode="change">
+								<desc>indicates the witness (manuscript)</desc>
+							</attDef>
+							<attDef ident="cert" mode="change">
+								<desc>indicates the certainty (for a proposition)</desc>
+								<valList type="closed" mode="replace">
+									<valItem ident="low">
+										<desc>low certainty</desc>
+									</valItem>
+									<valItem ident="high">
+										<desc>high certainty</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="style" mode="delete"/>
+							<attDef ident="rend" mode="delete"/>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <gi>rdg</gi> within <tag>app type="witnesses"</tag>[//body]</p>
+							<p>( see element specification for <gi>app</gi> for more examples)</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="witnesses" xml:id="x3" next="#x4"> <rdg wit="#Ecl114"><witStart/></rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <gi>rdg</gi> within <tag>app type="variants"</tag>[//body]</p>
+							<p>( see element specification for <gi>app</gi> for more examples)</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pt #Pc #Pb #Pd #My #Ma #Ha #Va #Ab">ἀπαστράπτει</lem> <rdg wit="#Pa #Be" xml:id="lac-Pa">ἀ</rdg> <witDetail wit="#Pa" target="#lac-Pa">Blattausfall.</witDetail> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdg type="addition"</tag> in case of additions [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pt #Pc #Pd #Ma #My"/> <rdg wit="#Ha #Pa #Be" type="addition">καὶ περὶ τοῦ ἁγίου πνεύματος</rdg> <rdg wit="#Pb #Va" type="addition">λόγος πάνυ ὠφέλιμος</rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdg type="omission"</tag> in case of omissions [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pa #Be #Pb #Va #Ha">ἀπεικάζεται καὶ</lem> <rdg wit="#Pt #Pc #Pd #Ma #My #Ab" type="omission"/> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdg type="correction"</tag> in case of corrections [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#S">Ἱεζεκιήλ</lem> <rdg resp="#Papadopoulos-Kerameus" type="correction">Ἰεζεκιήλ</rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdg type="damage"</tag>|<tag>rdg type="fenestra"</tag>|<tag>rdg type="deletion"</tag> in case of gaps, with various causes [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pa #Be #Pb #Va #Ha #Pt #Pc #Pd #Ma #My #Ab">καὶ</lem> <rdg wit="#Pb" type="deletion"/> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdg type="conjecture"</tag> in case of conjectures [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pa #Be #Pb #Va #Ha #Pt #Pc #Pd #Ma #My #Ab">ψευδόμενος</lem>
+								<!-- Further readings omitted. --> <rdg resp="#Ac" type="conjecture">ψευσάμενος</rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdg type="lacunam_indicavit"</tag> in case of gaps suspected by other editors [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pa #Be #Pb #Va #Ha #Pt #Pc #Pd #Ma #My #Ab"/> <rdg wit="#Sav" type="lacunam_indicavit"/> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <gi>rdg</gi> carrying <att>resp</att> or <att>source</att> [//body]</p>
+							<p>The author of a conjecture, emendatio, deletion or correction is referred to in the attribute <att>resp</att> or, in the case of a conjecture taken from an edition, in the attribute <att>source</att> (in contrast to the attribute <att>wit</att> for manuscripts).</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pa #Be #Pb #Va #Ha #Pt #Pc #Pd #Ma #My #Ab">ψευδόμενος</lem> <rdg source="#Savile1612" type="conjecture">ἀδικῶν</rdg> <rdg resp="#Ac" type="conjecture">ψευσάμενος</rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdg type="illegible"</tag>in case of text not readable [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pt #Pc #Pa #Be #Pb #Pd #Ma #My #Va #Ab">καὶ</lem> <rdg wit="#Ha" type="illegible"/> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdg type="damage"</tag>|<tag>rdg type="fenestra"</tag>|<tag>rdg type="deletion"</tag> in case of a gap in the text of a manuscript [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Gc #Kb #Mc #Oa #Oi #Py #Vb"/> <rdg type="deletion" wit="#Oy">ὁ τοῦ ἱεροῦ δημιουργός</rdg> </app></egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdg type="transposition"</tag> in case of a transposition [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pa #Be #Pb #Va #Ha">τὰ τοῦ θεοῦ</lem> <rdg wit="#Pt #Pc #Pd #Ma #My #Ab" type="transposition">τοῦ θεοῦ τὰ</rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdg cause=""</tag>| to name the cause the variation [//body]</p>
+							<p><tag>rdg cause="orthographic"</tag>|<tag>rdg cause="homoioteleuton"</tag>|<tag>rdg cause="homoiarkton"</tag>|<tag>rdg cause="saut_du_meme"</tag>|<tag>rdg cause="dittography"</tag></p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem source="#Sav" type="conjecture">νομογράφῳ</lem> <rdgGrp> <rdg wit="#Be #Ab">τῷ νόμῳ γράφει</rdg> <rdg wit="#Pt #Pa #Pb #Pd #Ma #Ha #Va" cause="orthographic">τῷ νομῳ γράφει</rdg> </rdgGrp> <rdgGrp> <rdg wit="#Pc">τὸν νόμον γράφει</rdg> <rdg wit="#My" cause="orthographic">τὸν νόμων γράφει</rdg> </rdgGrp> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdg varSeq=""</tag>in case of corrections by scribe. [//body]</p>
+							<p>The order of the different stages of transmission is indicated in the <gi>rdg</gi> element with the help of the <att>varSeq</att> attribute.</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <rdgGrp> <lem wit="#Pa #Pb #Ha #Va">ὁ γενναῖος ἐκεῖνος</lem> <rdg wit="#Be" varSeq="2" hand="#m2"><add place="above">ὁ γενναῖος ἐκεῖνος</add></rdg> </rdgGrp> <rdg wit="#Be" varSeq="1" type="transposition">ἐκεῖνος ὁ γενναῖος</rdg> </app> <app type="variants"> <lem wit="#Ax #Be #Eb #Is #Kc #Ox #Pa #Pu #Sm #Sn #To"/> <rdg wit="#Ad #Af #Ap #Ga #Hb #Ka #Mp #Mz #Oe #Pb #Pc #Pd #Pt #St #Vf #Vl" type="addition">τὴν</rdg> <rdg wit="#Pi" varSeq="2"> <subst> <del rend="strikethrough">τῆς</del> <add place="above">τὴν</add> </subst> </rdg> <rdg wit="#Pi" varSeq="1">τῆς</rdg> <rdg wit="#Mo"><gap reason="illegible" unit="character" quantity="6"/></rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdg type="conjecture"</tag> in case of conjectures, not adopted by the editor [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Ac #Ap #Ba #Bs #Gb #La #Mc #Mo #Ob #Od #Pa #Pt #Tb #Vo">θεός</lem> <rdg type="conjecture" source="#Gabius">ὁ θεός</rdg> </app></egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdg resp="#" type="proposition"</tag> in case of proposals of conjectures [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem wit="#Pa #Be #Pb #Va #Ha #Pt #Pc #Pd #Ma #My #Ab">ψευδόμενος</lem> <rdg resp="#AvS" type="proposition" cert="low">ἀδικῶν</rdg> </app> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <gi>rdg</gi> within <tag>rdgGrp</tag>[//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem source="#Sav" type="conjecture">νομογράφῳ</lem> <rdgGrp> <rdg wit="#Be #Ab">τῷ νόμῳ γράφει</rdg> <rdg wit="#Pt #Pa #Pb #Pd #Ma #Ha #Va" cause="orthographic">τῷ νομῳ γράφει</rdg> </rdgGrp> <rdgGrp> <rdg wit="#Pc">τὸν νόμον γράφει</rdg> <rdg wit="#My" cause="orthographic">τὸν νόμων γράφει</rdg> </rdgGrp> </app> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="rdgGrp" module="textcrit" mode="change">
+						<attList>
+							<attDef ident="type" mode="delete"/>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>rdgGrp</tag>| to groups variants (<gi>lem</gi> and/or one or several <gi>rdg</gi>), that are considered to belong together in their genesis [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <app type="variants"> <lem source="#Sav" type="conjecture">νομογράφῳ</lem> <rdgGrp> <rdg wit="#Be #Ab">τῷ νόμῳ γράφει</rdg> <rdg wit="#Pt #Pa #Pb #Pd #Ma #Ha #Va" cause="orthographic">τῷ νομῳ γράφει</rdg> </rdgGrp> <rdgGrp> <rdg wit="#Pc">τὸν νόμον γράφει</rdg> <rdg wit="#My" cause="orthographic">τὸν νόμων γράφει</rdg> </rdgGrp> </app> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="ref" module="core" mode="change">
+						<constraintSpec ident="ref" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:ref"> <sch:report test="ancestor::tei:div[@type='edition' or @type='translation' or @type='commentary'] and not(@cRef or @source or @target)">[ant_ref1] in the edition <sch:name/> needs @cRef or @source (or has a @target)</sch:report> <sch:report test="current()[ancestor::tei:div[@type='edition' or @type='translation']]/text() and not(parent::tei:cit or @target)">[ant_ref2] <sch:name/> may only contain text as child of cit.</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="decls" mode="change" usage="opt">
+								<valList type="semi" mode="replace">
+									<valItem ident="#biblical">
+										<desc>References to a biblical book, chapter or verse</desc>
+									</valItem>
+									<valItem ident="#perseus">
+										<desc>References using Perseus-CTS-URNs</desc>
+									</valItem>
+									<valItem ident="#cllg">
+										<desc>References using CLLG-CTS-URNs</desc>
+									</valItem>
+									<valItem ident="#pta">
+										<desc>References using PTA-CTS-URNs</desc>
+									</valItem>
+								</valList>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>ref target=""</tag> can be used within //teiHeader and //body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <note>Zitiert in <ref target="#Sav">Savile</ref>.</note> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>ref decls="#biblical" cRef="..."</tag> in case of bible quotations, marking the respective bible passage for the qoute [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <p>Καὶ ὥσπερ ἐκεῖ εἴρηται· <quote type="marked">Καὶ προσκολληθήσεται πρὸς τὴν γυναῖκα αὐτοῦ, καὶ ἔσονται οἱ δύο εἰς σάρκα μίαν <ref decls="#biblical" cRef="LXX:Gn:2:24"/></quote>, οὕτως ἡ ψυχὴ ἑνουμένη τῷ θεῷ λόγῳ βοᾷ· <quote type="marked">Ἐκολλήθη ἡ ψυχή μου ὀπίσω σου· ἐμοῦ δὲ ἀντελάβετο ἡ δεξιά σου. <ref decls="#biblical" cRef="LXX:Ps:62:9"/></quote> Εἶχεν οὖν ἡ παλαιὰ συναγωγὴ ἄνδρα τὸν νόμον, ὡς μαρτυρεῖ Ἡσαΐας σήμερον διὰ τοῦ ἀποστόλου φθεγξάμενος· <cit><ref decls="#biblical" cRef="NA:Gal:4:27">Τῇ γὰρ προφητικῇ κατεχρήσατο φωνῇ Παῦλος λέγων·</ref> <quote type="marked">Καθὼς γέγραπται ὅτι πολλὰ τὰ τέκνα τῆς ἐρήμου μᾶλλον ἢ τῆς ἔχούσης τὸν ἄνδρα.</quote></cit> </p> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>ref decls="#pta" cRef="..."</tag> in case of non-biblical texts, marking a reference to a text available in the Patristic Text Archive [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <p>ἐν δὲ <bibl>τῷ Ποιμένι</bibl> γέγραπται, ἐπειδὴ καὶ τοῦτο καίτοι μὴ ὂν ἐκ τοῦ κανόνος προφέρουσι· <quote>πρῶτον πάντων πίστευσον, ὅτι εἷς ἐστιν ὁ θεός, ὁ τὰ πάντα κτίσας καὶ καταρτίσας καὶ ποιήσας ἐκ τοῦ μὴ ὄντος εἰς τὸ εἶναι τὰ πάντα. <ref decls="#pta" cRef="urn:cts:pta:pta0038.pta001.pta-grc1:mandatum.1.1"/> </quote></p> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>ref decls="#perseus" cRef="..."</tag> in case of non-biblical texts, marking a reference to a text available in the Perseus Digital Library [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <quote>Μηδὲν ἄνευ γνώμης σου γενέσθω, μηδὲ σὺ ἄνευ γνώμης θεοῦ τι πρᾶττε.<ref decls="#perseus" cRef="urn:cts:greekLit:tlg1443.tlg001.1st1K-grc1:7.4.1"/> </quote> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>ref source="..."</tag> in case of non-biblical texts, not available in PTA or Perseus Digital Library [//body]</p>
+							<p>referenced text is given in the attribute <att>source</att> in the form “Authorabbrev_Workabbrev_Location”; ancient Greek authors should be referenced according to the lists of <ref target="https://lsj.gr/wiki/Index:AuthorsWorks/All">H. G. Liddell/R. Scott/H. S. Jones, A Greek - English Lexicon, Oxford ^9^1968</ref> and G. W. H. Lampe, A Patristic Greek Lexicon, Oxford ^3^1987, for Latin ones the abbreviations of the Thesaurus Linguae Latinae (cf. <ref target="https://thesaurus.badw.de/en/tll-digital/index/">Index librorum scriptorum inscriptionum ex quibus exempla afferuntur</ref>) should be used, with dots in the abbreviations deleted without replacement.</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <quote>καὶ τῶν παλαιῶν τινας λογίους καὶ ἐπιφανεῖς ἐπισκόπους καὶ συγγραφέας ἔγνωμεν ἐπὶ τῆς τοῦ πατρὸς καὶ υἱοῦ θεότητος τῷ τοῦ ὁμοουσίου χρησαμένους ὀνόματι. <ref source="Eus_epCaes_13"/> </quote> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>ref source="..."</tag> in case of explicit citations [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <cit><ref decls="#biblical" cRef="NA:Gal:4:27">Τῇ γὰρ προφητικῇ κατεχρήσατο φωνῇ Παῦλος λέγων·</ref> <quote type="marked">Καθὼς γέγραπται ὅτι πολλὰ τὰ τέκνα τῆς ἐρήμου μᾶλλον ἢ τῆς ἔχούσης τὸν ἄνδρα.</quote></cit> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>ref source="..."</tag> in case of similia and sources [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <seg type="similar"> ἵνα εἰς βάθος διαδῷ τὴν οἰκείαν ἐνέργειαν ἡ βαφή <ref decls="#pta" cRef="urn:cts:pta:pta0022.pta003.pta-grc1:12.1"/> </seg> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="revisionDesc" module="header" mode="change">
+						<classes mode="change">
+							<memberOf key="att.global" mode="delete"/>
+						</classes>
+						<constraintSpec scheme="schematron" xml:lang="eng" ident="revisionDesc">
+							<constraint> <sch:rule context="tei:revisionDesc"> <sch:assert test="count(child::tei:change) > 0"> Needs at least one change element as child </sch:assert> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="status" mode="change" usage="req">
+								<valList type="semi" mode="replace">
+									<valItem ident="intern">
+										<desc>Internal version, not published</desc>
+									</valItem>
+									<valItem ident="draft">
+										<desc>Draft version: work in progress</desc>
+									</valItem>
+									<valItem ident="unfinished">
+										<desc>Work not yet finished: for example annotations need to be done</desc>
+									</valItem>
+									<valItem ident="final">
+										<desc>Final Version, not (yet) approved</desc>
+									</valItem>
+									<valItem ident="approved">
+										<desc>Approved (final) version</desc>
+									</valItem>
+								</valList>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>revisionDesc</tag> [//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <revisionDesc status="draft">
+								<change when="2022-12-14" who="#JM">Transcription from digitized microfilm</change>
+								</revisionDesc> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="seg" module="linking" mode="change">
+						<constraintSpec ident="seg" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:seg"> <sch:report test="@type='insertion' and not(ancestor::tei:quote or ancestor::tei:seg[@type='psq'] or ancestor::tei:said)">[ant_seg-1] Only to be used in a quote or a pseudo-quote or said</sch:report> <sch:report test="(@type='allusion' or @type='similar' or @type='source' or @type='testimonium') and not(@next or child::tei:ref)">[ant_seg-2] An allusion, simile, source or testimonium requires a reference.</sch:report> <sch:report test="(@type='textpart') and not(@subtype and @n)">[ant_seg-3] If it's a textpart, a subtype needs to be added. The segment needs also to be numbered.</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="type" mode="change">
+								<desc>indicates the type</desc>
+								<valList type="closed" mode="replace">
+									<valItem ident="allusion">
+										<desc>is an allusion to another text or story</desc>
+									</valItem>
+									<valItem ident="insertion">
+										<desc>is an insertion into a quote</desc>
+									</valItem>
+									<valItem ident="psq">
+										<desc>is a pseudo-quote</desc>
+									</valItem>
+									<valItem ident="similar">
+										<desc>is similar to another text or story</desc>
+									</valItem>
+									<valItem ident="source">
+										<desc>is a source of something</desc>
+									</valItem>
+									<valItem ident="testimonium">
+										<desc>is a testimonium (a later, secondary testimony to the text)</desc>
+									</valItem>
+									<valItem ident="textpart">
+										<desc>is a textpart (below a paragraph)</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="subtype" mode="change">
+								<desc>for the description of the text structure</desc>
+								<valList type="closed" mode="replace">
+									<valItem ident="part">
+										<desc>Part</desc>
+									</valItem>
+									<valItem ident="book">
+										<desc>Book</desc>
+									</valItem>
+									<valItem ident="homily">
+										<desc>Homily</desc>
+									</valItem>
+									<valItem ident="chapter">
+										<desc>Chapter</desc>
+									</valItem>
+									<valItem ident="verse">
+										<desc>Verse</desc>
+									</valItem>
+									<valItem ident="subdok">
+										<desc>Document belonging to a document of higher-order</desc>
+									</valItem>
+									<valItem ident="praefatio">
+										<desc>Preface to a book (n="praefatio")</desc>
+									</valItem>
+									<valItem ident="section">
+										<desc>Section</desc>
+									</valItem>
+									<valItem ident="subsection">
+										<desc>Subsection</desc>
+									</valItem>
+									<valItem ident="fragment">
+										<desc>Fragment</desc>
+									</valItem>
+									<valItem ident="testimonium">
+										<desc>Testimonium</desc>
+									</valItem>
+									<valItem ident="commented">
+										<desc>Biblical verses or text, which is commented on (comment in @subtype=commentary or scholia)</desc>
+									</valItem>
+									<valItem ident="commentary">
+										<desc>Exegesis of a Biblical verse or a commentary to a text</desc>
+									</valItem>
+								</valList>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>seg type="insertion"</tag> in case of insertions within a quotation [//body]</p>
+							<p>Only to be used in a quote or a pseudo-quote</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <quote>Πέμψον οὖν εἰς Ἰόππην <seg type="insertion">φησὶ</seg> καὶ μετακάλεσαι Σίμωνα τὸν ἐπικαλούμενον Πέτρον, ὃς ἐλθὼν λαλήσει σοι ῥήματα, ἐν οἷς σωθήσῃ σὺ καὶ ὅλος ὁ οἶκός σου.<ref decls="#biblical" cRef="NA:Act:11:13-14"/> </quote></egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>seg type="allusion"</tag> in case of allusion within a quotation [//body]</p>
+							<p>If it's an allusion, a reference needs to be added (by means of <gi>ref</gi> or <att>next</att>).</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> ... dass der, der nicht lebt, sich nährt. <seg type="allusion">Mose fastete vierzig Tage<ref decls="#biblical" cRef="LXX:Dt:10:10"/></seg>, aber da er in sich den lebendigen Logos hatte, ... </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>seg type="psq"</tag> in case of pseudo-quotations [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> ... ἀντὶ τοῦ <seg type="psq">Ὁ δαιμονιζόμενος οὗτος, τί ἦλθεν;</seg> ... </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>type="textpart"</tag> in case smaller text units [//body]</p>
+							<p>If it's a textpart, a subtype needs to be added. The segment needs also to be numbered.</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <seg type="textpart" subtype="section" n="4"> τά τε τῶν ἡμετέρων ἁγίων πατέρων καὶ ἐπισκόπων τῆς τοῦ ὑγιαίνοντος <pb n="2"/> λόγου διδασκαλίας αὐτῶν δόγματα τάς τε πρὸς τοὺς <orgName>Ἀρειομανίτας</orgName> αὐτῶν ἀντιθέσεις καὶ τοὺς κατὰ τῆς ἐκείνων βλασφημίας ἐγγράφους ἐλέγχους, ἧς ἐβλασφήμησαν οἱ μιαροὶ <orgName>Ἀρειομανῖται</orgName> κατὰ τοῦ υἱοῦ τοῦ θεοῦ, οὐ μὴν δὲ ἀλλὰ γὰρ καὶ κατὰ τοῦ ἁγίου πνεύματος, </seg> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>type="source"</tag> [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <div type="textpart" subtype="section" n="1">
+								<p> <seg type="source">Aperiatur hodie omn....<ref decls="#pta" cRef="urn:cts:pta:pta0001.pta028.pta-grcBibex:1"/></seg> <seg type="source">Christi enim praesentia...<ref decls="#pta" cRef="urn:cts:pta:pta0001.pta028.pta-grcBibex:1"/></seg> </p>
+								</div> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>seg type="similar"</tag> in case of similia and sources [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <seg type="similar"> ἵνα εἰς βάθος διαδῷ τὴν οἰκείαν ἐνέργειαν ἡ βαφή <ref decls="#pta" cRef="urn:cts:pta:pta0022.pta003.pta-grc1:12.1"/> </seg> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>seg next=""</tag> in case of linked parts [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <seg type="psq" xml:id="psq-1" next="#psq-2">ἐν παντὶ ἔθνει ὁ ποιῶν</seg> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="sourceDesc" module="header" mode="change">
+						<constraintSpec scheme="schematron" xml:lang="eng" ident="sourceDesc">
+							<constraint> <sch:rule context="tei:sourceDesc"> <sch:assert test="child::tei:msDesc or child::tei:listWit or child::tei:listBibl or child::tei:p"> Needs msDesc (in a ms transcription) or listWit/listBibl (in an edition) or p (in a translation) as child </sch:assert></sch:rule> </constraint>
+						</constraintSpec>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>sourceDesc</tag> in a transcription[//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <sourceDesc>
+								<msDesc>
+									<msIdentifier xml:id="Ho" corresp="PTAMS00297">
+										<repository>Οxford/ Bodleian Library Holkham gr. 042</repository>
+										<altIdentifier type="diktyon">
+											<idno>48110</idno>
+										</altIdentifier>
+									</msIdentifier>
+								</msDesc>
+								</sourceDesc> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>sourceDesc</tag> with listWit/listBibl in a edition [//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <sourceDesc>
+								<listBibl>
+									<bibl>
+										<title>Studien zu Severian von Gabala</title>
+										<editor role="author"> <name>Zellinger</name> <forename>Johannes</forename> </editor>
+										<pubPlace>Münster</pubPlace>
+										<biblScope unit="page" from="128" to="141">128-141</biblScope>
+										<date when="1926">1926</date>
+									</bibl>
+								</listBibl>
+								<listWit>
+									<witness xml:id="A"> <abbr type="siglum">A</abbr> <name key="PTAMS00038">Athêna, Ethnikê Bibliothêkê tês Hellados (EBE), Metochion tou Panagiou Taphou 244</name>, <origDate>s. XIV</origDate>, <locus>f. 65r-72v</locus> </witness>
+								</listWit>
+								</sourceDesc> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text examples: <tag>sourceDesc</tag> in a translation [//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <sourceDesc>
+								<p>Born digital</p>
+								</sourceDesc> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="subst" module="transcr" mode="change">
+						<attList>
+							<attDef ident="hand" mode="change" usage="opt">
+								<valList type="semi" mode="replace">
+									<valItem ident="#mr">
+										<desc>manus recentior</desc>
+									</valItem>
+									<valItem ident="#m1">
+										<desc>First hand</desc>
+									</valItem>
+									<valItem ident="#m2">
+										<desc>First corrector</desc>
+									</valItem>
+									<valItem ident="#m3">
+										<desc>Third hand</desc>
+									</valItem>
+									<valItem ident="#m4">
+										<desc>Fourth hand (as defined in header)</desc>
+									</valItem>
+									<valItem ident="#m5">
+										<desc>Fifth hand (as defined in header)</desc>
+									</valItem>
+									<valItem ident="unknown">
+										<desc>Unknown hand</desc>
+									</valItem>
+								</valList>
+							</attDef>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>subst</gi> for text added by the writer [//body]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <subst hand="#m2"> <del rend="erasure">ἀναλόγως</del> <add place="above">παραλόγως</add> </subst></egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="TEI" mode="change">
+						<attList>
+							<attDef ident="doctype" ns="http://www.telota.de" mode="add" usage="opt">
+								<desc>Technical document type used by the ediarum framework.</desc>
+								<valList type="closed">
+									<valItem ident="transcription"/>
+									<valItem ident="edition"/>
+								</valList>
+							</attDef>
+						</attList>
+						<remarks>
+							<p>The <gi>TEI</gi> element carries <att>telota:doctype</att> with value "transcription" in case of a transcription and "edition" in case of an edition.</p>
+						</remarks>
+					</elementSpec>
+					<elementSpec ident="teiHeader" module="header" mode="change">
+						<constraintSpec scheme="schematron" xml:lang="eng" ident="teiHeader">
+							<constraint> <sch:rule context="tei:teiHeader"> <sch:assert test="child::tei:fileDesc and child::tei:encodingDesc and child::tei:profileDesc and child::tei:revisionDesc">Needs fileDesc, encodingDesc, profileDesc and revisionDesc </sch:assert> </sch:rule> </constraint>
+						</constraintSpec>
+					</elementSpec>
+					<elementSpec ident="textClass" module="header" mode="change">
+						<constraintSpec ident="textClass" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:textClass"> <sch:report test="exists(/tei:TEI/tei:teiHeader/tei:fileDesc/tei:sourceDesc/tei:listWit) and not(child::tei:keywords[@scheme='#editionstatus'])">[ant_textclass-1] Edition needs keyword schemes for edition status as child</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>textClass</gi> for <tag>keywords scheme="#comphistsem"</tag> and <tag>keywords scheme="#editionstatus"</tag> within //profileSec/textClass [//teiHeader]</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <textClass> <keywords scheme="#comphistsem"> <term>Paraenetic</term> <term>Sermon</term> </keywords> <keywords scheme="#editionstatus"> <term>pre-critical-edition</term> </keywords> </textClass></egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="unclear" module="core" mode="change">
+						<constraintSpec ident="unclear" scheme="schematron" xml:lang="eng">
+							<constraint> <sch:rule context="tei:unclear[ancestor::tei:rdg or ancestor::tei:lem]"> <sch:report test="@reason or @cert">@reason and @cert are not to be used in rdg or lem</sch:report> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="reason" mode="replace" usage="rec">
+								<valList type="closed">
+									<valItem ident="damage">
+										<desc>Physical damage</desc>
+									</valItem>
+									<valItem ident="illegible">
+										<desc>Traces of text remain on the surface but are hard to interpret</desc>
+									</valItem>
+									<valItem ident="retraced">
+										<desc>Text is unclear due to retracing</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="cert" mode="change" usage="rec">
+								<desc>indicates the certainty (for the proposed text)</desc>
+								<valList type="closed" mode="replace">
+									<valItem ident="low">
+										<desc>low certainty</desc>
+									</valItem>
+									<valItem ident="high">
+										<desc>high certainty</desc>
+									</valItem>
+								</valList>
+							</attDef>
+							<attDef ident="ana" mode="delete"/>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>unclear</gi> (except within <gi>rdg</gi> or <gi>lem</gi>) [//body]</p>
+							<p>Should carry <att>reason</att> and <att>cert</att></p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples">... τὸ αἷμα ἐξέχ<subst> <del rend="overwrite"><unclear reason="retraced" cert="low">ει</unclear></del> <add place="inline">ε</add> </subst>ε, ...</egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>unclear</gi> within <gi>rdg</gi> or <gi>lem</gi> [//body]</p>
+							<p>Shouldn't carry <att>reason</att> and <att>cert</att></p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"><app type="variants"> <lem wit="#Ad #Af #Ax #Be #Eb #Ga #Hb #Is #Ka #Kc #Mo #Mp #Mz #Oe #Of #Ox #Pa #Pb #Pc #Pd #Pi #Pt #Sm #Sn #St #To #Vf #Vl">τοῦτο</lem> <rdg wit="#Ap"> <unclear> τοῦτo </unclear> </rdg> </app> </egXML>
+						</exemplum>
+					</elementSpec>
+					<elementSpec ident="witness" module="header" mode="change">
+						<classes mode="change">
+							<memberOf key="att.sortable" mode="delete"/>
+						</classes>
+						<constraintSpec scheme="schematron" xml:lang="eng" ident="witness">
+							<constraint> <sch:rule context="tei:witness"> <sch:assert test="child::tei:abbr and child::tei:name and child::tei:origDate and child::tei:locus"> Needs abbr, name, origDate and locus as children </sch:assert> </sch:rule> </constraint>
+						</constraintSpec>
+						<attList>
+							<attDef ident="xml:id" mode="change" usage="req"/>
+							<attDef ident="corresp" mode="change" usage="rec"/>
+							<attDef ident="source" mode="change" usage="opt"/>
+							<attDef ident="ana" mode="delete"/>
+							<attDef ident="change" mode="delete"/>
+							<attDef ident="facs" mode="delete"/>
+							<attDef ident="rend" mode="delete"/>
+							<attDef ident="style" mode="delete"/>
+							<attDef ident="rendition" mode="delete"/>
+							<attDef ident="cert" mode="delete"/>
+							<attDef ident="resp" mode="delete"/>
+						</attList>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>witness</gi> within <gi>listWit</gi>. [//teiHeader]</p>
+							<p><att>xml:id</att> is required, <att>corresp</att> is recommended to store the file name of the transcription.</p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <listWit xml:id="a"> <head>Hyparchetyp <abbr type="siglum">α</abbr> </head> <witness xml:id="La" corresp="pta0013.pta003.pta-MsLa.xml"> <abbr type="siglum">La</abbr> <name key="PTAMS00566">Laurentianus Plut. IV 12</name> <origDate notBefore="1401" notAfter="1500">s. XV</origDate> <locus>f. 131v–133v</locus> </witness> ... </listWit> </egXML>
+						</exemplum>
+						<exemplum>
+							<p>ANTIQUITY source text example: <gi>witness</gi> within <gi>listWit</gi>, carrying an optional <att>source</att> [//teiHeader]</p>
+							<p>If the manuscript is a copy of another manuscript, a link to that manuscript should be added in <att>source</att></p>
+							<egXML xmlns="http://www.tei-c.org/ns/Examples"> <listWit xml:id="a"> <head>Hyparchetyp <abbr type="siglum">α</abbr> </head> ... <witness xml:id="Vi" source="#La" corresp="pta0013.pta003.pta-MsVi.xml"> <abbr type="siglum">Vi</abbr> <name key="PTAMS00569">Vindobonensis theol. gr. 190</name> <origDate notBefore="1451" notAfter="1500">s. XV (2. H.)</origDate> <locus>f. 113r–115r</locus> </witness> </listWit> </egXML>
+						</exemplum>
+					</elementSpec>
+				</schemaSpec>
+			</div>
+		</body>
+	</text>
+</TEI>

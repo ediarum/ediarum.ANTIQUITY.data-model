@@ -1,0 +1,165 @@
+Release Notes – ediarum.ANTIQUITY.data-model 1.0
+
+Das Datenmodell von ediarum.ANTIQUITY wurde bislang ausschließlich
+in Form eines RELAX-NG-Schemas (RNG) innerhalb des
+ediarum.ANTIQUITY.edit-Frameworks veröffentlicht. Mit diesem Release
+wird erstmals auch das zugrunde liegende ODD in einem eigenständigen
+Repository bereitgestellt.
+
+Der Schwerpunkt der Weiterentwicklung lag nicht nur auf der
+Erweiterung des ursprünglichen PTA-Datenmodells um zusätzliche
+Auszeichnungsmöglichkeiten, sondern auch auf dessen Generalisierung,
+fachlicher Konsolidierung, technischer Qualitätssicherung und
+umfassender Dokumentation. Damit steht ein gemeinsames TEI-Datenmodell
+für digitale wissenschaftliche Editionen von Texten der Antike,
+Spätantike und byzantinischen Zeit als Grundlage für projektspezifische
+Ableitungen und zukünftige Weiterentwicklungen zur Verfügung.
+
+
+Wesentliche Neuerungen und Änderungen:
+
+- Erstmalige Veröffentlichung des ODD in einem eigenständigen
+  Repository.
+- Generalisierung des PTA-Datenmodells zu einem projektübergreifend
+  nutzbaren TEI-Datenmodell.
+- Etablierung von ODD Chaining zur Erstellung und Pflege
+  projektspezifischer Datenmodelle und Einrichtung einer
+  entsprechenden Ableitung für das Patristic Text Archive (PTA).
+- Präzisierung und Erweiterung der Textstrukturierung.
+- Systematische Konsolidierung und Erweiterung der Auszeichnung
+  von Sonderzeichen.
+- Weiterentwicklung der Auszeichnung intertextueller Bezüge
+  und textkritischer Apparate.
+- Vereinheitlichung der Auszeichnung handschriftenbezogener Phänomene.
+- Generalisierung und Konsolidierung der Metadaten und Referenzsysteme.
+- Umfassende technische Revision des ODD einschließlich
+  Attributdefinitionen, Wertelisten und Schematron-Prüfungen.
+- Umfangreicher Ausbau der integrierten Dokumentation durch
+  die Ergänzung von 114 XML-Auszeichnungsbeispielen.
+- Aktualisierung der zugrunde liegenden TEI-P5-Version
+  von 4.9.0 auf 4.12.0.
+
+
+
+BREAKING CHANGES – ediarum.ANTIQUITY.data-model 1.0
+
+Die folgenden Änderungen ergeben sich aus dem Vergleich mit dem
+bislang im ediarum.ANTIQUITY.edit-Framework veröffentlichten
+RELAX-NG-Schema (Stand 06.06.2025). Für Projekte, die bereits mit
+diesem Schema gearbeitet haben, können sich daraus Anpassungsbedarfe
+hinsichtlich bestehender TEI-XML-Dokumente ergeben.
+
+
+1. Entfernung von Elementen
+
+- Entfernung des Elements <space>.
+
+
+2. Textstrukturierung (div)
+
+- div/@type: Entfernung des Wertes "transcription".
+- div/@ana: Umstellung auf eine geschlossene Werteliste
+  mit den Werten "scholia" und "hexaplaric".
+- Auslagerung der räumlichen Verortung von Kommentaren
+  aus @ana in @place.
+- div/@place: Beschränkung auf die Werte "marginal",
+  "intercolumn" und "interlinear".
+- Korrektur der Schematron-Prüfungen für die strukturelle
+  Einordnung von Kommentaren (div/@type="commentary")
+  sowie deren Sprachangaben und CTS-Referenzen.
+
+
+3. Sonderzeichen (g)
+
+- g/@type: Umstellung von einer halboffenen auf eine
+  geschlossene Werteliste mit 26 definierten Zeichentypen.
+- Bisher individuell verwendete Attributwerte müssen
+  gegebenenfalls an das vereinheitlichte Vokabular
+  angepasst werden.
+
+
+4. Zitate (quote)
+
+- quote/@type: Entfernung der Werte "lemma" und "hexaplaric"
+  aus dem ANTIQUITY-Basisdatenmodell.
+- quote/@prev und quote/@next: Die Attributwerte müssen
+  mit "#" beginnen.
+
+
+5. Anmerkungen (note)
+
+- note/@type: Entfernung des Wertes "footnote".
+  Zulässig sind "commentary" und "explanation".
+- note/@corresp: Verwendung nur noch zulässig, wenn <note>
+  direktes Kindelement von <app> ist.
+- Anmerkungen, die direkte Kindelemente von
+  <app type="variants"> sind, müssen über @resp verfügen.
+
+
+6. Textkritischer Apparat (rdgGrp)
+
+- Entfernung des Attributs rdgGrp/@type.
+
+
+7. Schreiber- und Korrektorenhände (@hand)
+
+- Wiederherstellung des TEI-Datentyps für @hand.
+- Bisherige Freitextangaben müssen gegebenenfalls
+  an die Vorgaben des Datentyps angepasst werden.
+- Einführung einer halboffenen Werteliste mit
+  vereinheitlichten empfohlenen Handbezeichnern:
+  #m1, #m2, #m3, #m4, #m5, #mr, unknown.
+
+
+8. Textlücken (gap)
+
+- gap/@unit: Umstellung auf eine geschlossene Werteliste
+  mit den Werten "character", "word", "line" und "page".
+- gap/@extent: Beschränkung auf den Wert "unknown".
+  Bisherige Freitextangaben sind nicht mehr zulässig.
+
+
+9. Abschnittsgrenzen und Referenzausgaben (milestone)
+
+- milestone/@edRef: neu verpflichtende Angabe
+  zur Referenzierung der zugrunde liegenden Edition.
+
+
+10. Handschriftendatierung (origDate)
+
+- Wiederherstellung der TEI-Datentypen für die Attribute
+  @when, @notBefore und @notAfter.
+- Bisher mögliche Freitextangaben in diesen Attributen
+  müssen gegebenenfalls in standardisierte Datumsangaben
+  überführt werden.
+
+
+11. Handschriftenidentifikation (name)
+
+- name/@key: Verpflichtende Angabe mittels
+  Schematron-Prüfung.
+- Die bisherige Beschränkung auf PTA-spezifische
+  Handschriftenidentifikatoren entfällt.
+
+
+12. Kennzeichnung von Zuschreibungen (label)
+
+- label/@type="attribution" darf nur innerhalb einer
+  Edition (div/@type="edition") verwendet werden.
+
+
+13. Bibliografische Angaben (bibl, biblStruct)
+
+- Einführung von Schematron-Prüfungen zur korrekten
+  Einordnung bibliografischer Angaben in bibliografische
+  Listen (listBibl).
+- Bibliografische Einträge dürfen nicht als
+  Geschwisterelemente einer bibliografischen Liste stehen.
+
+
+14. Metadaten und Textklassifikation (textClass)
+
+- Korrektur der Schematron-Prüfung zur verpflichtenden
+  Angabe des Editionsstatus
+  (keywords/@scheme="#editionstatus") bei Vorliegen
+  einer Textzeugenliste (listWit).
