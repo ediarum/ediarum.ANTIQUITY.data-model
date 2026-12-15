@@ -1,4 +1,4 @@
-Release Notes – ediarum.ANTIQUITY.data-model 1.0
+Release Notes – ediarum.ANTIQUITY.data-model 1.0.0.
 
 Das Datenmodell von ediarum.ANTIQUITY wurde bislang ausschließlich
 in Form eines RELAX-NG-Schemas (RNG) innerhalb des
@@ -27,7 +27,7 @@ Wesentliche Neuerungen und Änderungen:
 
 
 
-BREAKING CHANGES – ediarum.ANTIQUITY.data-model 1.0
+BREAKING CHANGES – ediarum.ANTIQUITY.data-model 1.0.0.
 
 Die folgenden Änderungen ergeben sich aus dem Vergleich mit dem
 bislang im ediarum.ANTIQUITY.edit-Framework veröffentlichten

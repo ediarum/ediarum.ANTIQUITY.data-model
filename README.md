@@ -15,7 +15,7 @@ References
 * [ediarum.ANTIQUITY - oXygen-Framework](https://github.com/ediarum/ediarum.ANTIQUITY.edit)
 
 
-Version: 1.0
+Version: 1.0.0.
 
 © 2026 by Berlin-Brandenburg Academy of Sciences and Humanities
 

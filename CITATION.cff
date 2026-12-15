@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+title: ediarum.ANTIQUITY.data-model
+message: >-
+  If you use this data model, please cite it using the
+  metadata from this file.
+type: dataset
+authors:
+  - family-names: Stockhausen
+    given-names: Annette
+    name-particle: von
+    orcid: "https://orcid.org/0000-0001-5382-6322"
+  - family-names: Gödel
+    given-names: Martina
+    orcid: "https://orcid.org/0009-0002-4707-0404"
+  - family-names: Arndt
+    given-names: Nadine
+    orcid: "https://orcid.org/0000-0002-2257-7236"
+repository-code: "https://github.com/ediarum/ediarum.ANTIQUITY.data-model"
+url: "https://www.ediarum.org"
+abstract: >-
+  ediarum.ANTIQUITY.data-model provides a TEI-based data model
+  for digital scholarly editions of texts from antiquity, late
+  antiquity and the Byzantine period. Originally derived from
+  the Patristic Text Archive (PTA) schema, it has been generalized
+  for use across projects. The data model is defined in an ODD
+  and provided as a RELAX NG schema with Schematron constraints.
+  It serves as a basis for project-specific customizations
+  using ODD chaining.
+license: CC-BY-SA-4.0
+version: "1.0.0"
+date-released: "2026-12-16" 
+references:
+  - authors:
+      - given-names: Annette
+        family-names: Stockhausen
+        name-particle: von
+        orcid: "https://orcid.org/0000-0001-5382-6322"
+    title: "Patristisches Textarchiv (PTA) – TEI-Schema"
+    type: data
+    repository-code: "https://github.com/PatristicTextArchive/Schema"
+    version: "4.3."
+  - authors:
+      - name: "TEI Consortium"
+    title: "TEI P5: Guidelines for Electronic Text Encoding and Interchange"
+    type: standard
+    version: "4.12.0"
+    url: "https://www.tei-c.org/Vault/P5/4.12.0/"
