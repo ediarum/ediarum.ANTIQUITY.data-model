@@ -15,6 +15,21 @@ authors:
   - family-names: Arndt
     given-names: Nadine
     orcid: "https://orcid.org/0000-0002-2257-7236"
+  - family-names: Agiotis
+    given-names: Nikolaos
+    orcid: "https://orcid.org/0009-0005-0968-0510"
+  - family-names: Müller
+    given-names: Martin
+    orcid: "https://orcid.org/0009-0001-8601-3587"
+  - family-names: Fechner
+    given-names: Martin
+    orcid: "https://orcid.org/0000-0001-9233-0653"
+  - family-names: Klappenbach
+    given-names: Lou
+    orcid: "https://orcid.org/0000-0001-6587-3353"
+  - family-names: Wierzoch
+    given-names: Jan
+    orcid: "https://orcid.org/0000-0002-6388-4064"
 repository-code: "https://github.com/ediarum/ediarum.ANTIQUITY.data-model"
 url: "https://www.ediarum.org"
 abstract: >-
@@ -38,7 +53,7 @@ references:
     title: "Patristisches Textarchiv (PTA) – TEI-Schema"
     type: data
     repository-code: "https://github.com/PatristicTextArchive/Schema"
-    version: "4.3."
+    version: "4.3"
   - authors:
       - name: "TEI Consortium"
     title: "TEI P5: Guidelines for Electronic Text Encoding and Interchange"
